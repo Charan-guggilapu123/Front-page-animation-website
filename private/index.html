@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="Somewhere beyond the stars, a little universe is waiting to be discovered.">
+  <title>Private Love Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="universe.css">
+  <script src="universe-config.js" defer></script>
+  <script src="private-config.js" defer></script>
+  <script src="private.js" defer></script>
+  <script src="../private-access.js" defer></script>
+  <script src="universe.js" defer></script>
+</head>
+<body>
+  <main class="universe" id="universe">
+    <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
+    <div class="nebula-field" id="nebula-field" aria-hidden="true">
+      <span class="nebula nebula--violet"></span>
+      <span class="nebula nebula--rose"></span>
+      <span class="nebula nebula--blue"></span>
+      <span class="nebula nebula--gold"></span>
+    </div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="portal" id="portal" aria-hidden="true">
+      <div class="portal-halo"></div>
+      <div class="portal-ring portal-ring--outer"></div>
+      <div class="portal-ring portal-ring--middle"></div>
+      <div class="portal-ring portal-ring--inner"></div>
+      <div class="portal-orbit portal-orbit--one"><i></i></div>
+      <div class="portal-orbit portal-orbit--two"><i></i></div>
+      <div class="portal-core">
+        <div class="galaxy">
+          <span class="galaxy-arm galaxy-arm--one"></span>
+          <span class="galaxy-arm galaxy-arm--two"></span>
+          <span class="galaxy-arm galaxy-arm--three"></span>
+          <span class="galaxy-heart"></span>
+        </div>
+      </div>
+      <span class="portal-glyph portal-glyph--top">✧</span>
+      <span class="portal-glyph portal-glyph--right">·</span>
+      <span class="portal-glyph portal-glyph--bottom">✦</span>
+      <span class="portal-glyph portal-glyph--left">·</span>
+    </div>
+
+    <div class="corner-mark" aria-hidden="true">
+      <span class="corner-mark__star">✦</span>
+      <span>AN UNIVERSE OF OUR OWN</span>
+    </div>
+
+    <section class="hero-copy" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="eyebrow-line"></span> A PLACE BEYOND THE ORDINARY <span class="eyebrow-line"></span></p>
+      <h1 id="hero-title">
+        <span class="title-line">PRIVATE LOVE</span>
+        <span class="title-line title-line--second">UNIVERSE</span>
+      </h1>
+      <p class="hero-subtitle">Somewhere beyond the stars, a little universe<br class="desktop-break"> is waiting to be discovered.</p>
+      <button class="enter-button" id="enter-button" type="button">
+        <span class="button-star" aria-hidden="true">✦</span>
+        <span>ENTER THE UNIVERSE</span>
+        <span class="button-arrow" aria-hidden="true">↗</span>
+      </button>
+      <p class="enter-note">A quiet world, held just for you</p>
+    </section>
+
+    <p class="coordinates" aria-hidden="true">∞ &nbsp; 51° 30′ N &nbsp; · &nbsp; A PLACE ONLY WE KNOW</p>
+
+    <button class="hidden-access-trigger" id="hidden-access-trigger" type="button" aria-label="Open the hidden private space">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <div class="transition-light" id="transition-light" aria-hidden="true"></div>
+  </main>
+
+  <div class="private-access-modal" id="private-access-modal" aria-hidden="true">
+    <div class="private-access-backdrop" data-private-access-close></div>
+    <section class="private-access-card" role="dialog" aria-modal="true" aria-labelledby="private-access-title" aria-describedby="private-access-subtitle">
+      <button class="private-access-close" id="private-access-close" type="button" aria-label="Close password dialog">×</button>
+      <span class="access-star" aria-hidden="true">✧</span>
+      <p class="private-access-eyebrow">A SECRET, KEPT IN THE STARS</p>
+      <h2 id="private-access-title">You found something hidden...</h2>
+      <p id="private-access-subtitle">Enter the password to continue into your private universe.</p>
+      <form id="private-access-form" novalidate>
+        <label class="sr-only" for="private-access-password">Password</label>
+        <input id="private-access-password" type="password" placeholder="Your password" autocomplete="current-password" required>
+        <button class="private-access-submit" id="private-access-submit" type="submit">Continue <span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="private-access-feedback" id="private-access-feedback" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" id="private-theme-color">
+  <title>A Little Hidden Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="private.css">
+  <link rel="stylesheet" href="theatre.css">
+  <script src="private-config.js" defer></script>
+  <script src="private.js" defer></script>
+  <script src="../assets/js/three.min.js" defer></script>
+  <script src="theatre-config.js" defer></script>
+  <script src="theatre.js" defer></script>
+</head>
+<body>
+  <div class="private-atmosphere" aria-hidden="true">
+    <span class="private-orb private-orb--one"></span>
+    <span class="private-orb private-orb--two"></span>
+    <span class="private-grain"></span>
+  </div>
+
+  <header class="private-header">
+    <a class="private-wordmark" href="#welcome" aria-label="A Little Hidden Space home">
+      <span class="private-mark" aria-hidden="true">✦</span>
+      <span>A LITTLE HIDDEN SPACE</span>
+    </a>
+    <a class="private-exit" href="../index.html">Back to birthday page <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <nav class="private-nav" aria-label="Private page sections">
+    <a class="is-current" href="#welcome">Welcome</a>
+    <a href="#theatre">Theatre</a>
+    <a href="#notes">Notes</a>
+    <a href="#moments">Moments</a>
+    <a href="#ideas">Ideas</a>
+  </nav>
+
+  <main>
+    <section class="private-welcome private-section" id="welcome" aria-labelledby="private-heading">
+      <p class="private-eyebrow">A QUIETER LITTLE CORNER</p>
+      <h1 id="private-heading">Welcome to your <br><em>own little space.</em></h1>
+      <p class="private-lede">A calm place for thoughts, plans, and the little things you want to keep close.</p>
+      <a class="private-scroll-cue" href="#theatre">Step into the Memory Theatre <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="theatre-section private-section" id="theatre" aria-labelledby="theatre-heading">
+      <header class="theatre-intro">
+        <p class="private-section-index">A PRIVATE SCREENING</p>
+        <h2 id="theatre-heading">The Memory Theatre</h2>
+        <p>Step inside, look around, and let a few favourite moments take the screen.</p>
+      </header>
+
+      <div class="theatre-frame" id="theatre-frame">
+        <canvas class="theatre-canvas" id="theatre-canvas" tabindex="0" aria-label="Interactive three-dimensional cinema theatre. Use arrow keys or drag to look around."></canvas>
+        <div class="theatre-loading" id="theatre-loading" role="status">Preparing your theatre…</div>
+        <div class="theatre-fallback" id="theatre-fallback" role="status" hidden>
+          <strong>This browser could not start the 3D theatre.</strong>
+          <span>Try a browser with WebGL enabled to explore the screening room.</span>
+          <img src="../assets/images/gallery/photo-01.jpg" alt="A memory from the photo collection">
+        </div>
+
+        <div class="theatre-intro-overlay" id="theatre-intro-overlay">
+          <p class="theatre-kicker">A SPECIAL COLLECTION OF BEAUTIFUL MOMENTS</p>
+          <h3>THE MEMORY THEATRE</h3>
+          <button class="theatre-primary-button" id="theatre-enter" type="button">Enter the theatre <span aria-hidden="true">↗</span></button>
+        </div>
+
+        <button class="theatre-turn theatre-turn--left" id="theatre-turn-left" type="button" aria-label="Look left" hidden>&lt;</button>
+        <button class="theatre-turn theatre-turn--right" id="theatre-turn-right" type="button" aria-label="Look right" hidden>&gt;</button>
+        <div class="theatre-zoom-controls" id="theatre-zoom-controls" role="group" aria-label="Zoom controls" hidden>
+          <button type="button" id="theatre-zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="theatre-zoom-out" aria-label="Zoom out">&minus;</button>
+        </div>
+        <p class="theatre-look-hint" id="theatre-look-hint" hidden>DRAG TO LOOK AROUND</p>
+      </div>
+
+      <div class="theatre-screening-controls" id="theatre-screening-controls" hidden>
+        <button class="theatre-primary-button" id="theatre-start" type="button">Start the screening</button>
+        <div class="theatre-playback" id="theatre-playback" hidden>
+          <button type="button" id="theatre-previous" aria-label="Previous photograph">Previous</button>
+          <button type="button" id="theatre-pause" aria-label="Pause screening">Pause</button>
+          <button type="button" id="theatre-next" aria-label="Next photograph">Next</button>
+          <button type="button" id="theatre-exit-screening">Exit screening</button>
+        </div>
+        <p class="theatre-caption" id="theatre-caption" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <div class="private-content">
+      <section class="private-panel private-section" id="notes" aria-labelledby="private-notes-heading">
+        <p class="private-section-index">01 / A PLACE TO WRITE</p>
+        <h2 id="private-notes-heading">Notes &amp; thoughts</h2>
+        <p>A blank page for ideas, reminders, and anything you would like to add later.</p>
+        <div class="private-placeholder" aria-hidden="true"><span>✧</span> Your notes can live here.</div>
+      </section>
+
+      <section class="private-panel private-section" id="moments" aria-labelledby="private-moments-heading">
+        <p class="private-section-index">02 / LITTLE HIGHLIGHTS</p>
+        <h2 id="private-moments-heading">Moments to remember</h2>
+        <p>A future home for photos, favorite days, and other meaningful details.</p>
+        <div class="private-placeholder" aria-hidden="true"><span>✦</span> Add a moment whenever you are ready.</div>
+      </section>
+
+      <section class="private-panel private-section" id="ideas" aria-labelledby="private-ideas-heading">
+        <p class="private-section-index">03 / LOOKING AHEAD</p>
+        <h2 id="private-ideas-heading">Plans &amp; possibilities</h2>
+        <p>Keep this space for plans, lists, and good ideas waiting for their moment.</p>
+        <div class="private-placeholder" aria-hidden="true"><span>✧</span> There is room for what comes next.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="private-footer">
+    <span aria-hidden="true">✦</span> A LITTLE SPACE, MADE WITH CARE
+  </footer>
+</body>
+</html>

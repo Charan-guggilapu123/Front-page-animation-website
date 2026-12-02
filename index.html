@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Minni — A Garden of Wishes</title>
+
+  <!-- Google Fonts: Inter, JetBrains Mono, Cormorant Garamond, Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- =========================================================================
+       PAGE 1: SCROLL ANIMATION SECTION (Sticky Viewport, Smooth Scrubbing)
+       ========================================================================= -->
+  <section class="animation-section" id="animation-section">
+    <div class="animation-sticky-viewport">
+      <div class="canvas-container">
+        <canvas id="canvas"></canvas>
+
+        <!-- Initial Loading Indicator -->
+        <div class="loading-overlay" id="loading-overlay">
+          <div class="loading-spinner"></div>
+          <div class="loading-text mono-font" id="loading-text">LOADING FRAMES...</div>
+          <div class="loading-track">
+            <div class="loading-fill" id="loading-fill"></div>
+          </div>
+        </div>
+
+        <!-- Center Scroll Indicator Cue -->
+        <div class="scroll-cue" id="scroll-cue">
+          <div class="mouse-icon">
+            <div class="mouse-wheel"></div>
+          </div>
+          <span class="mono-font">SCROLL TO ANIMATE</span>
+        </div>
+
+        <!-- Minimal Floating Bottom Scrubber -->
+        <!-- <div class="bottom-controls" id="bottom-controls">
+          <div class="timeline-wrapper" id="timeline-wrapper" title="Drag or click to scrub animation">
+            <div class="timeline-rail">
+              <div class="timeline-fill" id="timeline-fill"></div>
+              <div class="timeline-handle" id="timeline-handle"></div>
+            </div>
+          </div>
+        </div> -->
+
+        <!-- Transition Cue at end of animation sequence -->
+        <div class="scroll-next-hint" id="scroll-next-hint">
+          <span class="mono-font">OUR MEMORIES ↓</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <button class="hidden-access-trigger" id="hidden-access-trigger" type="button" aria-label="Open the hidden birthday space" hidden>
+    <svg width="80" height="80" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 21.35 10.55 20.03C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z" fill="currentColor"/>
+    </svg>
+  </button>
+
+  <!-- =========================================================================
+       PAGE 2: OUR MEMORIES PHOTO GALLERY (Editorial Masonry & Lightbox)
+       ========================================================================= -->
+  <section class="gallery-section" id="gallery-section">
+    <div class="gallery-container">
+
+      <!-- 1. Gallery Introduction -->
+      <div class="gallery-intro" id="gallery-intro">
+        <div class="intro-label mono-font">
+          <span class="label-sparkle">✦</span> OUR LITTLE WORLD <span class="label-sparkle">✦</span>
+        </div>
+        <h2 class="intro-heading" id="intro-heading">
+          <span class="reveal-line">A Thousand Memories,</span>
+          <span class="reveal-line">One Beautiful Story.</span>
+        </h2>
+        <p class="intro-subtitle">
+          Every picture holds a moment. Every moment holds a piece of my heart.
+        </p>
+        <div class="gold-filigree-divider">
+          <span class="gold-line"></span>
+          <span class="gold-flourish">❦</span>
+          <span class="gold-line"></span>
+        </div>
+      </div>
+
+      <!-- 2. Editorial Masonry Photo Gallery -->
+      <div class="gallery-masonry" id="gallery-masonry">
+        <!-- Rendered dynamically from config.js -->
+      </div>
+
+      <!-- 6. Final Gallery Moment -->
+      <div class="gallery-finale-moment" id="gallery-finale-moment">
+        <div class="finale-quote-card">
+          <p class="finale-quote">“Life is made of little moments that turn into unforgettable memories.”</p>
+          <h3 class="finale-callout">LET THE BEAUTIFUL MEMORIES LIVE FOREVER.</h3>
+
+          <div class="glowing-heart-wrapper">
+            <div class="heart-pulse-glow"></div>
+            <svg class="glowing-heart-svg" viewBox="0 0 24 24" fill="var(--color-crimson)">
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 3: MINNI — THE ETERNAL ROSE GARDEN
+       ========================================================================= -->
+  <!-- <section class="rose-garden-section" id="rose-garden-section" aria-labelledby="garden-heading">
+    <canvas class="garden-atmosphere" id="garden-atmosphere" aria-hidden="true"></canvas>
+    <div class="rose-garden-container">
+      <header class="garden-intro" id="garden-intro">
+        <p class="garden-eyebrow mono-font"><span>✦</span> A GARDEN THAT BLOOMS FOR YOU <span>✦</span></p>
+        <h2 class="garden-heading" id="garden-heading">
+          <span>A Rose for</span>
+          <em>Every Tomorrow.</em>
+        </h2>
+        <p class="garden-subtitle">Somewhere, beneath the midnight sky, a little garden has been waiting for you.</p>
+      </header>
+
+      <div class="garden-stage" id="garden-stage">
+        <div class="garden-moon" aria-hidden="true"></div>
+        <div class="garden-haze garden-haze--one" aria-hidden="true"></div>
+        <div class="garden-haze garden-haze--two" aria-hidden="true"></div>
+        <div class="garden-stars" aria-hidden="true">✦ <span>·</span> ✧ <span>·</span> ✦ <span>·</span> ✧</div>
+
+        <div class="garden-roses" aria-label="An illustration of roses blooming in a midnight garden">
+          <div class="garden-rose garden-rose--left" aria-hidden="true">
+            <svg viewBox="0 0 200 260" role="img">
+              <path class="rose-stem" d="M101 250 C104 210 96 175 103 131"/>
+              <path class="rose-leaf" d="M101 202 C70 185 50 193 48 208 C70 218 88 215 101 202Z"/>
+              <path class="rose-leaf" d="M101 178 C126 154 151 158 155 173 C139 192 119 192 101 178Z"/>
+              <g class="rose-head">
+                <path class="rose-petal rose-petal--back" d="M102 129 C65 126 60 93 79 80 C86 99 100 102 102 129Z"/>
+                <path class="rose-petal rose-petal--outer" d="M102 129 C62 124 54 102 65 84 C82 92 94 105 102 129Z"/>
+                <path class="rose-petal rose-petal--outer rose-petal--right" d="M102 129 C142 124 150 102 139 84 C122 92 110 105 102 129Z"/>
+                <path class="rose-petal rose-petal--middle" d="M102 128 C72 119 72 91 89 79 C100 91 103 107 102 128Z"/>
+                <path class="rose-petal rose-petal--middle rose-petal--right" d="M102 128 C132 119 132 91 115 79 C104 91 101 107 102 128Z"/>
+                <path class="rose-petal rose-petal--heart" d="M102 127 C82 117 86 96 101 88 C115 98 118 114 102 127Z"/>
+                <path class="rose-center" d="M102 119 C92 114 95 102 103 99 C111 105 110 114 102 119Z"/>
+              </g>
+            </svg>
+          </div>
+          <div class="garden-rose garden-rose--hero" aria-hidden="true">
+            <svg viewBox="0 0 200 300" role="img">
+              <path class="rose-stem" d="M101 293 C105 245 95 204 103 153"/>
+              <path class="rose-leaf" d="M101 238 C65 217 42 228 41 246 C64 259 87 254 101 238Z"/>
+              <path class="rose-leaf" d="M100 210 C128 184 155 188 160 204 C143 224 120 225 100 210Z"/>
+              <path class="rose-leaf rose-leaf--small" d="M100 266 C84 252 71 256 70 266 C81 275 92 274 100 266Z"/>
+              <g class="rose-head">
+                <path class="rose-petal rose-petal--back" d="M102 151 C58 148 53 111 75 94 C87 116 101 122 102 151Z"/>
+                <path class="rose-petal rose-petal--outer" d="M102 151 C54 146 43 118 57 96 C79 106 94 125 102 151Z"/>
+                <path class="rose-petal rose-petal--outer rose-petal--right" d="M102 151 C150 146 161 118 147 96 C125 106 110 125 102 151Z"/>
+                <path class="rose-petal rose-petal--middle" d="M102 150 C65 139 67 104 89 91 C101 106 104 128 102 150Z"/>
+                <path class="rose-petal rose-petal--middle rose-petal--right" d="M102 150 C139 139 137 104 115 91 C103 106 100 128 102 150Z"/>
+                <path class="rose-petal rose-petal--heart" d="M102 148 C77 137 82 109 101 100 C120 111 122 134 102 148Z"/>
+                <path class="rose-center" d="M102 137 C90 131 93 116 103 112 C114 119 112 131 102 137Z"/>
+              </g>
+            </svg>
+          </div>
+          <div class="garden-rose garden-rose--right" aria-hidden="true">
+            <svg viewBox="0 0 200 250" role="img">
+              <path class="rose-stem" d="M100 241 C97 205 105 166 98 131"/>
+              <path class="rose-leaf" d="M99 201 C126 179 149 185 152 199 C138 216 117 216 99 201Z"/>
+              <path class="rose-leaf" d="M100 174 C75 152 52 157 49 171 C64 188 84 190 100 174Z"/>
+              <g class="rose-head">
+                <path class="rose-petal rose-petal--back" d="M98 130 C62 127 57 96 76 81 C87 100 97 105 98 130Z"/>
+                <path class="rose-petal rose-petal--outer" d="M98 130 C58 125 49 102 62 83 C80 93 91 108 98 130Z"/>
+                <path class="rose-petal rose-petal--outer rose-petal--right" d="M98 130 C138 125 147 102 134 83 C116 93 105 108 98 130Z"/>
+                <path class="rose-petal rose-petal--middle" d="M98 129 C67 119 69 92 87 81 C98 94 100 109 98 129Z"/>
+                <path class="rose-petal rose-petal--middle rose-petal--right" d="M98 129 C129 119 127 92 109 81 C98 94 96 109 98 129Z"/>
+                <path class="rose-petal rose-petal--heart" d="M98 128 C78 117 83 96 98 89 C114 99 115 115 98 128Z"/>
+                <path class="rose-center" d="M98 119 C89 113 92 103 99 100 C108 106 106 114 98 119Z"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="garden-ground" aria-hidden="true"></div>
+        <div class="garden-ground-glow" aria-hidden="true"></div>
+        <div class="garden-ground-flowers" aria-hidden="true">✦ <span>❋</span> ✧ <span>✦</span> ❋ ✧</div>
+
+        <div class="garden-stage-caption" id="garden-stage-caption" aria-live="polite">
+          <span class="garden-caption-line"></span>
+          <p>In the quiet, even the smallest light finds its way.</p>
+          <span class="garden-caption-line"></span>
+        </div>
+      </div>
+
+      <div class="garden-awaken">
+        <button class="garden-awaken-button" id="garden-awaken-button" type="button">
+          <span aria-hidden="true">✧</span> Awaken the garden <span aria-hidden="true">✧</span>
+        </button>
+        <p class="garden-hint mono-font">A LITTLE MAGIC IS WAITING FOR YOU</p>
+      </div>
+
+      <section class="garden-calendar-section" aria-labelledby="garden-calendar-heading">
+        <div class="garden-calendar-intro">
+          <p class="garden-eyebrow mono-font"><span>✦</span> OUR DAYS, HELD IN BLOOM <span>✦</span></p>
+          <h3 id="garden-calendar-heading">A calendar for <em>all our tomorrows.</em></h3>
+          <p>Mark her birthday, or save the little dates you never want to forget.</p>
+        </div>
+
+        <div class="garden-calendar-card">
+          <div class="garden-calendar" aria-label="Interactive calendar">
+            <div class="garden-calendar-header">
+              <button class="garden-calendar-nav" id="garden-calendar-prev" type="button" aria-label="Previous month">‹</button>
+              <div class="garden-calendar-month" id="garden-calendar-month" aria-live="polite"></div>
+              <button class="garden-calendar-nav" id="garden-calendar-next" type="button" aria-label="Next month">›</button>
+            </div>
+            <div class="garden-calendar-weekdays" aria-hidden="true">
+              <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+            </div>
+            <div class="garden-calendar-days" id="garden-calendar-days" role="grid" aria-label="Days of the month"></div>
+            <div class="garden-calendar-legend">
+              <span><i class="legend-dot legend-dot--today"></i> Today</span>
+              <span><i class="legend-dot legend-dot--birthday"></i> Birthday</span>
+              <span><i class="legend-dot legend-dot--memory"></i> Memory</span>
+            </div>
+          </div>
+
+          <div class="garden-date-panel" id="garden-date-panel">
+            <span class="garden-date-symbol" aria-hidden="true">❦</span>
+            <p class="garden-date-overline mono-font">A DAY IN OUR STORY</p>
+            <h4 id="garden-selected-date">Choose a day</h4>
+            <p class="garden-date-description" id="garden-date-description" aria-live="polite">Every date can hold a little piece of forever.</p>
+            <div class="garden-date-actions">
+              <button class="garden-date-button garden-date-button--birthday" id="garden-mark-birthday" type="button">♡ Mark as her birthday</button>
+              <form class="garden-memory-form" id="garden-memory-form">
+                <label class="sr-only" for="garden-memory-note">Memory for this date</label>
+                <input id="garden-memory-note" type="text" maxlength="100" placeholder="A little memory to keep..." autocomplete="off">
+                <button type="submit" aria-label="Save this memory">Save <span aria-hidden="true">✦</span></button>
+              </form>
+              <button class="garden-remove-memory" id="garden-remove-memory" type="button" hidden>Remove this memory</button>
+            </div>
+            <p class="garden-calendar-status" id="garden-calendar-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="garden-finale">
+        <span class="garden-finale-flourish" aria-hidden="true">❧</span>
+        <p class="garden-finale-kicker mono-font">A LITTLE BIRTHDAY WISH FOR MINNI</p>
+        <h3>May every season bring you <em>new reasons to smile.</em></h3>
+        <p class="garden-finale-message">Your kindness and bright spirit make the world around you a little warmer. Wishing you lovely surprises, joyful moments, and a year full of possibility.</p>
+        <div class="garden-finale-sparkle" aria-hidden="true">✦</div>
+      </footer>
+    </div>
+  </section> -->
+
+  <!-- =========================================================================
+       SECTION 4: MINNI — THE MAGICAL INTERACTIVE 3D BIRTHDAY CAKE
+       ========================================================================= -->
+  <section class="cake-section" id="cake-section">
+    <div class="cake-container">
+
+      <!-- Section Introduction -->
+      <div class="cake-intro" id="cake-intro">
+        <div class="intro-label mono-font">
+          <span class="label-sparkle">✦</span> THE SWEETEST MOMENT <span class="label-sparkle">✦</span>
+        </div>
+        <h2 class="cake-heading" id="cake-heading">
+          <span class="reveal-line">Because Every Birthday</span>
+          <span class="reveal-line">Deserves A Little Magic.</span>
+        </h2>
+        <p class="cake-subtitle">
+          One special cake. A thousand wishes. A beautiful moment made just for you.
+        </p>
+        <div class="gold-filigree-divider">
+          <span class="gold-line"></span>
+          <span class="gold-flourish">❦</span>
+          <span class="gold-line"></span>
+        </div>
+      </div>
+
+      <!-- 3D Cake Stage Area -->
+      <div class="cake-stage-wrapper" id="cake-stage-wrapper">
+        <div class="cake-canvas-container" id="cake-canvas-container">
+          <canvas id="cake-canvas"></canvas>
+
+          <!-- 3D Viewport Controls Pill -->
+          <div class="cake-viewport-hud">
+            <button class="hud-btn" id="cake-btn-reset" title="Reset Camera View">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span>RESET VIEW</span>
+            </button>
+            <div class="hud-hint mono-font">
+              <span>DRAG TO ROTATE • SCROLL TO ZOOM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Celebration Journey Cards -->
+        <div class="cake-celebration-panel" id="cake-celebration-panel">
+          
+          <!-- Stage 1: Light The Candles -->
+          <div class="celebration-stage active" id="stage-light">
+            <div class="stage-tag mono-font">STEP 1 OF 4</div>
+            <h3 class="stage-title">Light The Golden Candles</h3>
+            <p class="stage-desc">Twelve candles are waiting to illuminate your special day with warmth and wonder.</p>
+            <button class="celebration-action-btn glow-gold" id="btn-light-candles">
+              <span class="btn-sparkle">✨</span> LIGHT THE CANDLES
+            </button>
+          </div>
+
+          <!-- Stage 2: Make a Wish -->
+          <div class="celebration-stage" id="stage-wish">
+            <div class="stage-tag mono-font">STEP 2 OF 4</div>
+            <h3 class="stage-title">Close Your Eyes & Make A Wish</h3>
+            <p class="stage-desc">Every wish deserves a beautiful beginning. Take your time, whisper it to your heart.</p>
+            <button class="celebration-action-btn glow-rose" id="btn-make-wish">
+              I MADE A WISH ♡
+            </button>
+          </div>
+
+          <!-- Stage 3: Blow Out The Candles -->
+          <div class="celebration-stage" id="stage-blow">
+            <div class="stage-tag mono-font">STEP 3 OF 4</div>
+            <h3 class="stage-title">Now Make It Magical...</h3>
+            <p class="stage-desc">Send your wish to the stars. Blow out the candles and let the magic begin.</p>
+            <div class="blow-actions-group">
+              <button class="celebration-action-btn glow-crimson" id="btn-blow-candles">
+                BLOW OUT THE CANDLES 💨
+              </button>
+              <button class="mic-toggle-btn mono-font" id="btn-mic-toggle" title="Blow into your microphone">
+                <span id="mic-icon">🎤</span> <span id="mic-label">USE MIC TO BLOW</span>
+              </button>
+            </div>
+            <div class="mic-feedback mono-font" id="mic-feedback"></div>
+          </div>
+
+          <!-- Stage 4: Cut The Cake -->
+          <div class="celebration-stage" id="stage-cut">
+            <div class="stage-tag mono-font">STEP 4 OF 4</div>
+            <h3 class="stage-title">One More Little Surprise...</h3>
+            <p class="stage-desc">Cut the first slice of your special birthday cake and let the celebration begin.</p>
+            <button class="celebration-action-btn glow-gold" id="btn-cut-cake">
+              CUT THE CAKE ✦
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Birthday celebration reveal -->
+    <div class="romantic-reveal-modal" id="romantic-reveal-modal" aria-hidden="true">
+      <div class="reveal-backdrop" id="reveal-backdrop"></div>
+      <div class="reveal-card">
+        <div class="reveal-filigree-corner top-left"></div>
+        <div class="reveal-filigree-corner top-right"></div>
+        <div class="reveal-filigree-corner bottom-left"></div>
+        <div class="reveal-filigree-corner bottom-right"></div>
+
+        <div class="reveal-badge mono-font">HAPPY BIRTHDAY MINNI</div>
+        <h2 class="reveal-heading">MAY YOUR NEXT CHAPTER BE BRIGHTER THAN EVER.</h2>
+        <div class="gold-filigree-divider">
+          <span class="gold-line"></span>
+          <span class="gold-flourish">❦</span>
+          <span class="gold-line"></span>
+        </div>
+        <p class="reveal-message">
+          May the year ahead bring you laughter, kind people, exciting adventures, and countless reasons to smile. Your warmth and kindness make every room brighter. Wishing you a birthday as wonderful as you are.
+        </p>
+
+        <div class="reveal-signature">
+          <span class="signature-line">With warmest birthday wishes, always ✦</span>
+        </div>
+
+        <div class="reveal-actions">
+          <button class="replay-btn mono-font" id="btn-relive-magic">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            <span>RELIVE THE MOMENT</span>
+          </button>
+          <button class="replay-btn mono-font" id="btn-continue-finale">
+            <span>CONTINUE TO YOUR FINAL WISH</span>
+            <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 5: MINNI — A BEAUTIFUL BIRTHDAY FINALE
+       ========================================================================= -->
+  <section class="birthday-finale-section" id="birthday-finale-section" aria-labelledby="birthday-finale-heading">
+    <canvas class="birthday-finale-canvas" id="birthday-finale-canvas" aria-hidden="true"></canvas>
+    <div class="birthday-finale-vignette" aria-hidden="true"></div>
+
+    <div class="birthday-finale-opening">
+      <div class="birthday-finale-landscape" aria-hidden="true">
+        <span class="finale-sun"></span>
+        <span class="finale-ridge finale-ridge--far"></span>
+        <span class="finale-ridge finale-ridge--near"></span>
+        <span class="finale-meadow"></span>
+        <span class="finale-wildflowers"></span>
+      </div>
+
+      <div class="birthday-finale-content">
+        <p class="birthday-finale-eyebrow finale-reveal mono-font">A GARDEN OF GOOD WISHES</p>
+        <p class="birthday-finale-date finale-reveal mono-font">FOR A BRIGHT NEW YEAR</p>
+        <h1 class="birthday-finale-heading finale-reveal" id="birthday-finale-heading">
+          <span data-letter-reveal>HAPPY BIRTHDAY</span>
+          <em data-letter-reveal>Minni</em>
+        </h1>
+        <p class="birthday-finale-message finale-reveal">
+          May your day be filled with happiness, laughter and beautiful memories.
+        </p>
+        <p class="birthday-finale-invitation finale-reveal">A little garden, and a whole year of possibilities.</p>
+        <p class="birthday-finale-tap-hint finale-reveal">Tap anywhere in the garden to send petals drifting.</p>
+        <a class="birthday-finale-scroll finale-reveal" href="#birthday-finale-wishes">
+          <span>TAKE A MOMENT</span><span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+
+    <section class="birthday-finale-wishes" id="birthday-finale-wishes" aria-labelledby="birthday-finale-wishes-heading">
+      <div class="birthday-finale-wishes-inner">
+        <div class="birthday-finale-flower finale-reveal" aria-hidden="true">
+          <svg viewBox="0 0 240 340" role="presentation">
+            <defs>
+              <radialGradient id="final-rose-petal" cx="48%" cy="30%" r="74%">
+                <stop offset="0" stop-color="#fff5df"/>
+                <stop offset=".48" stop-color="#e8a0ad"/>
+                <stop offset="1" stop-color="#a84f4a"/>
+              </radialGradient>
+              <radialGradient id="final-rose-center" cx="45%" cy="35%" r="70%">
+                <stop offset="0" stop-color="#fff2a8"/>
+                <stop offset="1" stop-color="#b79b60"/>
+              </radialGradient>
+            </defs>
+            <path class="final-rose-stem" d="M120 328 C121 276 115 229 120 175"/>
+            <path class="final-rose-leaf final-rose-leaf--left" d="M119 270 C81 247 53 255 48 276 C72 298 100 294 119 270Z"/>
+            <path class="final-rose-leaf final-rose-leaf--right" d="M119 234 C150 205 180 211 187 230 C169 254 143 257 119 234Z"/>
+            <g class="final-rose-bloom">
+              <path class="final-rose-petal final-rose-petal--outer" d="M120 177 C67 173 51 142 69 111 C94 119 112 143 120 177Z"/>
+              <path class="final-rose-petal final-rose-petal--outer final-rose-petal--right" d="M120 177 C173 173 189 142 171 111 C146 119 128 143 120 177Z"/>
+              <path class="final-rose-petal final-rose-petal--back" d="M120 175 C83 152 83 113 109 93 C126 113 128 144 120 175Z"/>
+              <path class="final-rose-petal final-rose-petal--back final-rose-petal--right" d="M120 175 C157 152 157 113 131 93 C114 113 112 144 120 175Z"/>
+              <path class="final-rose-petal final-rose-petal--middle" d="M120 171 C87 161 78 128 99 108 C116 119 124 144 120 171Z"/>
+              <path class="final-rose-petal final-rose-petal--middle final-rose-petal--right" d="M120 171 C153 161 162 128 141 108 C124 119 116 144 120 171Z"/>
+              <path class="final-rose-petal final-rose-petal--heart" d="M120 165 C94 152 101 120 120 113 C142 128 142 150 120 165Z"/>
+              <path class="final-rose-center" d="M120 154 C107 148 109 132 121 127 C134 134 132 148 120 154Z"/>
+            </g>
+          </svg>
+        </div>
+        <div class="birthday-finale-letter finale-reveal">
+          <p class="birthday-finale-eyebrow mono-font">A NOTE FOR YOUR NEXT CHAPTER</p>
+          <h2 id="birthday-finale-wishes-heading">May good things<br><em>find their way to you.</em></h2>
+          <div class="birthday-finale-letter-copy">
+            <p>Some people make the world a little brighter simply by being themselves.</p>
+            <p>Wishing you endless happiness, wonderful opportunities, good health and success in everything you do.</p>
+            <p>Keep smiling, keep growing, and keep creating beautiful memories.</p>
+            <p>Have an amazing birthday and an even more beautiful year ahead!</p>
+          </div>
+          <button class="birthday-finale-button" id="birthday-finale-replay" type="button" aria-pressed="false">
+            <span class="button-spark" aria-hidden="true">✦</span> Make a Wish
+          </button>
+          <p class="birthday-finale-status" id="birthday-finale-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="birthday-finale-ending">
+      <div class="birthday-finale-ending-landscape" aria-hidden="true"></div>
+      <div class="birthday-finale-ending-content finale-reveal">
+        <p class="birthday-finale-ending-kicker mono-font">UNTIL THE NEXT BEAUTIFUL BEGINNING</p>
+        <h2>KEEP SHINING.<br>KEEP SMILING.<br><em>KEEP BEING YOU.</em></h2>
+        <p class="birthday-finale-signoff">With warm wishes, always.</p>
+        <span class="birthday-finale-ending-rule" aria-hidden="true"></span>
+        <p class="birthday-finale-footer mono-font">END OF THE PUBLIC CELEBRATION</p>
+      </div>
+    </footer>
+  </section>
+
+  <!-- =========================================================================
+       5. INTERACTIVE FULLSCREEN PHOTO LIGHTBOX
+       ========================================================================= -->
+  <div class="lightbox-modal" id="lightbox-modal" aria-hidden="true" role="dialog">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <div class="lightbox-topbar">
+        <div class="lightbox-counter mono-font" id="lightbox-counter">PHOTO 01 / 16</div>
+        <button class="lightbox-btn-close" id="lightbox-close-btn" title="Close (Esc)" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="lightbox-stage">
+        <button class="lightbox-nav-btn prev" id="lightbox-prev-btn" title="Previous Photo" aria-label="Previous">
+          <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="lightbox-image-wrapper">
+          <img class="lightbox-img" id="lightbox-img" src="" alt="Memory">
+        </div>
+
+        <button class="lightbox-nav-btn next" id="lightbox-next-btn" title="Next Photo" aria-label="Next">
+          <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="lightbox-caption-card">
+        <div class="lightbox-caption-header">
+          <h3 class="lightbox-memory-title" id="lightbox-title"></h3>
+          <span class="lightbox-memory-date mono-font" id="lightbox-date"></span>
+        </div>
+        <p class="lightbox-memory-caption" id="lightbox-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="private-access-modal" id="private-access-modal" aria-hidden="true">
+    <div class="private-access-backdrop" data-private-access-close></div>
+    <section class="private-access-card" role="dialog" aria-modal="true" aria-labelledby="private-access-title" aria-describedby="private-access-subtitle">
+      <button class="private-access-close" id="private-access-close" type="button" aria-label="Close password dialog">×</button>
+      <p class="private-access-eyebrow mono-font">A QUIET LITTLE CORNER</p>
+      <h2 id="private-access-title">A Little Hidden Space</h2>
+      <p id="private-access-subtitle">Enter the password to continue.</p>
+      <form id="private-access-form" novalidate>
+        <label class="sr-only" for="private-access-password">Password</label>
+        <input id="private-access-password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+        <button class="private-access-submit" id="private-access-submit" type="submit">Unlock</button>
+      </form>
+      <p class="private-access-feedback" id="private-access-feedback" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <script src="assets/js/three.min.js"></script>
+  <script src="config.js"></script>
+  <script src="private/private-config.js"></script>
+  <script src="private-access.js"></script>
+  <script src="garden.js"></script>
+  <script src="cake3d.js"></script>
+  <script src="finale.js"></script>
+  <script src="main.js"></script>
+</body>
+
+</html>
