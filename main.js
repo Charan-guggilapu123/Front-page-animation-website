@@ -17,6 +17,12 @@
   const lightboxTitle = document.getElementById('lightbox-title');
   const lightboxCaption = document.getElementById('lightbox-caption');
   const lightboxDate = document.getElementById('lightbox-date');
+  const carouselCounter = document.getElementById('gallery-carousel-counter');
+  const carouselToggle = document.getElementById('gallery-carousel-toggle');
+  const carouselPrevious = document.getElementById('gallery-carousel-prev');
+  const carouselNext = document.getElementById('gallery-carousel-next');
+  const carouselControls = document.querySelector('.gallery-carousel-controls');
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   if (!config || !animationSection || !canvas || !context) return;
 
@@ -35,7 +41,20 @@
     mobile: window.innerWidth <= 768,
     activePhoto: 0,
     lightboxOpen: false,
-    pointerStartX: 0
+    pointerStartX: 0,
+    carouselPhoto: 0,
+    carouselTimer: 0,
+    carouselResumeTimer: 0,
+    carouselVisible: false,
+    carouselHovering: false,
+    carouselFocused: false,
+    carouselUserPaused: false,
+    carouselPointerId: null,
+    carouselPointerStartX: 0,
+    carouselPointerStartY: 0,
+    carouselDragging: false,
+    carouselDragX: 0,
+    carouselSuppressClick: false
   };
 
   function getFrameUrl(index) {
@@ -178,9 +197,12 @@
     config.gallery.forEach((photo, index) => {
       const card = document.createElement('article');
       card.className = 'gallery-card';
-      card.tabIndex = 0;
+      card.tabIndex = index === 0 ? 0 : -1;
       card.setAttribute('role', 'button');
-      card.setAttribute('aria-label', `Open photo: ${photo.title}`);
+      card.setAttribute('aria-roledescription', 'slide');
+      card.setAttribute('aria-label', `Photo ${index + 1} of ${config.gallery.length}: ${photo.title}`);
+      card.setAttribute('aria-hidden', index === 0 ? 'false' : 'true');
+      card.classList.toggle('is-active', index === 0);
       card.dataset.index = String(index);
 
       const inner = document.createElement('div');
@@ -189,7 +211,7 @@
       image.className = 'gallery-img';
       image.src = photo.src;
       image.alt = photo.title;
-      image.loading = 'lazy';
+      image.loading = index < 3 ? 'eager' : 'lazy';
       image.decoding = 'async';
       inner.appendChild(image);
 
@@ -212,6 +234,7 @@
 
     gallery.replaceChildren(fragment);
     const cards = Array.from(gallery.querySelectorAll('.gallery-card'));
+    positionCarousel();
 
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries, currentObserver) => {
@@ -224,7 +247,104 @@
       cards.forEach((card) => observer.observe(card));
     } else {
       cards.forEach((card) => card.classList.add('revealed'));
+      state.carouselVisible = true;
+      scheduleCarousel();
     }
+  }
+
+  function positionCarousel() {
+    if (!gallery) return;
+    const cards = Array.from(gallery.querySelectorAll('.gallery-card'));
+    const count = cards.length;
+    if (!count) return;
+
+    const cardWidth = cards[0].getBoundingClientRect().width || 320;
+    const galleryWidth = gallery.clientWidth || window.innerWidth;
+    const step = Math.min(
+      cardWidth * 0.94,
+      Math.max(cardWidth * 0.76, (galleryWidth - cardWidth) / 2 + 24)
+    );
+
+    cards.forEach((card, index) => {
+      let offset = (index - state.carouselPhoto + count) % count;
+      if (offset > count / 2) offset -= count;
+      const distance = Math.abs(offset);
+      const visible = distance <= 2;
+      const image = card.querySelector('.gallery-img');
+      if (visible && image) image.loading = 'eager';
+      const scale = Math.max(0.78, 1 - distance * 0.105);
+      const rotation = offset * -24;
+      const depth = -distance * 88;
+      const opacity = visible ? Math.max(0.28, 1 - distance * 0.22) : 0;
+
+      card.style.zIndex = String(100 - distance);
+      card.style.opacity = String(opacity);
+      card.style.pointerEvents = visible ? 'auto' : 'none';
+      card.style.transform = `translate3d(calc(-50% + ${offset * step}px + var(--carousel-drag-x, 0px)), -50%, ${depth}px) rotateY(${rotation}deg) scale(${scale})`;
+      card.classList.toggle('is-active', offset === 0);
+      card.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
+      card.tabIndex = offset === 0 ? 0 : -1;
+    });
+
+    if (carouselCounter) {
+      carouselCounter.textContent = `${String(state.carouselPhoto + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
+    }
+    updateCarouselToggle();
+  }
+
+  function updateCarouselToggle() {
+    if (!carouselToggle) return;
+    const playing = !state.carouselUserPaused && !reducedMotionQuery.matches;
+    carouselToggle.disabled = reducedMotionQuery.matches;
+    carouselToggle.setAttribute('aria-pressed', String(playing));
+    carouselToggle.setAttribute(
+      'aria-label',
+      reducedMotionQuery.matches
+        ? 'Automatic slideshow disabled because reduced motion is enabled'
+        : playing ? 'Pause automatic slideshow' : 'Play automatic slideshow'
+    );
+    carouselToggle.textContent = playing ? 'PAUSE' : 'PLAY';
+  }
+
+  function stopCarouselTimer() {
+    window.clearTimeout(state.carouselTimer);
+    state.carouselTimer = 0;
+  }
+
+  function scheduleCarousel(delay) {
+    stopCarouselTimer();
+    if (
+      !gallery ||
+      !Array.isArray(config.gallery) ||
+      config.gallery.length === 0 ||
+      !state.carouselVisible ||
+      state.carouselHovering ||
+      state.carouselFocused ||
+      state.lightboxOpen ||
+      state.carouselUserPaused ||
+      reducedMotionQuery.matches ||
+      document.hidden
+    ) return;
+
+    state.carouselTimer = window.setTimeout(() => {
+      state.carouselPhoto = (state.carouselPhoto + 1) % config.gallery.length;
+      positionCarousel();
+      scheduleCarousel(5200);
+    }, delay || 5200);
+  }
+
+  function pauseCarouselForInteraction() {
+    stopCarouselTimer();
+    window.clearTimeout(state.carouselResumeTimer);
+    state.carouselResumeTimer = window.setTimeout(() => scheduleCarousel(), 7000);
+  }
+
+  function moveCarousel(offset, manual) {
+    if (!Array.isArray(config.gallery) || config.gallery.length === 0) return;
+    if (manual) pauseCarouselForInteraction();
+    state.carouselPhoto = (state.carouselPhoto + offset + config.gallery.length) % config.gallery.length;
+    if (carouselCounter) carouselCounter.setAttribute('aria-live', manual ? 'polite' : 'off');
+    positionCarousel();
   }
 
   function updateLightbox() {
@@ -246,6 +366,7 @@
 
   function openLightbox(index) {
     if (!lightbox || !Array.isArray(config.gallery) || config.gallery.length === 0) return;
+    stopCarouselTimer();
     state.activePhoto = (index + config.gallery.length) % config.gallery.length;
     state.lightboxOpen = true;
     updateLightbox();
@@ -261,6 +382,7 @@
     lightbox.classList.remove('active');
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    scheduleCarousel();
   }
 
   function changePhoto(offset) {
@@ -271,15 +393,126 @@
 
   if (gallery) {
     gallery.addEventListener('click', (event) => {
-      const card = event.target.closest('.gallery-card');
+      if (state.carouselSuppressClick) {
+        event.preventDefault();
+        state.carouselSuppressClick = false;
+        return;
+      }
+      const card = event.target instanceof Element ? event.target.closest('.gallery-card') : null;
       if (card) openLightbox(Number(card.dataset.index));
     });
     gallery.addEventListener('keydown', (event) => {
+      if (state.lightboxOpen) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        moveCarousel(event.key === 'ArrowRight' ? 1 : -1, true);
+        if (event.target.matches('.gallery-card')) {
+          gallery.querySelector('.gallery-card.is-active')?.focus();
+        }
+        return;
+      }
       if ((event.key !== 'Enter' && event.key !== ' ') || !event.target.matches('.gallery-card')) return;
       event.preventDefault();
       openLightbox(Number(event.target.dataset.index));
     });
+
+    gallery.addEventListener('pointerenter', () => {
+      state.carouselHovering = true;
+      stopCarouselTimer();
+    });
+    gallery.addEventListener('pointerleave', () => {
+      state.carouselHovering = false;
+      scheduleCarousel();
+    });
+    gallery.addEventListener('focusin', () => {
+      state.carouselFocused = true;
+      stopCarouselTimer();
+    });
+    gallery.addEventListener('focusout', (event) => {
+      if (gallery.contains(event.relatedTarget)) return;
+      state.carouselFocused = false;
+      scheduleCarousel();
+    });
+    gallery.addEventListener('pointerdown', (event) => {
+      const card = event.target instanceof Element ? event.target.closest('.gallery-card') : null;
+      if (event.button !== 0 || !card) return;
+      state.carouselPointerId = event.pointerId;
+      state.carouselPointerStartX = event.clientX;
+      state.carouselPointerStartY = event.clientY;
+      state.carouselDragging = false;
+      state.carouselDragX = 0;
+      stopCarouselTimer();
+      if (typeof card.setPointerCapture === 'function') card.setPointerCapture(event.pointerId);
+    });
+    gallery.addEventListener('pointermove', (event) => {
+      if (event.pointerId !== state.carouselPointerId) return;
+      const deltaX = event.clientX - state.carouselPointerStartX;
+      const deltaY = event.clientY - state.carouselPointerStartY;
+      if (!state.carouselDragging && Math.abs(deltaX) > 8 && Math.abs(deltaX) > Math.abs(deltaY)) {
+        state.carouselDragging = true;
+        gallery.classList.add('is-dragging');
+      }
+      if (!state.carouselDragging) return;
+      state.carouselDragX = Math.max(-150, Math.min(150, deltaX));
+      gallery.style.setProperty('--carousel-drag-x', `${state.carouselDragX}px`);
+    });
+    const finishCarouselPointer = (event) => {
+      if (event.pointerId !== state.carouselPointerId) return;
+      const deltaX = event.clientX - state.carouselPointerStartX;
+      const dragged = state.carouselDragging;
+      state.carouselPointerId = null;
+      state.carouselDragging = false;
+      state.carouselDragX = 0;
+      gallery.classList.remove('is-dragging');
+      gallery.style.removeProperty('--carousel-drag-x');
+      if (dragged) {
+        state.carouselSuppressClick = true;
+        window.setTimeout(() => { state.carouselSuppressClick = false; }, 0);
+        if (Math.abs(deltaX) > 48) moveCarousel(deltaX < 0 ? 1 : -1, true);
+        else pauseCarouselForInteraction();
+      } else scheduleCarousel();
+    };
+    gallery.addEventListener('pointerup', finishCarouselPointer);
+    gallery.addEventListener('pointercancel', finishCarouselPointer);
+
+    if ('IntersectionObserver' in window) {
+      const carouselObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          state.carouselVisible = entry.isIntersecting;
+          if (state.carouselVisible) scheduleCarousel();
+          else stopCarouselTimer();
+        });
+      }, { threshold: 0.2 });
+      carouselObserver.observe(gallery);
+    }
   }
+
+  carouselControls?.addEventListener('pointerenter', () => {
+    state.carouselHovering = true;
+    stopCarouselTimer();
+  });
+  carouselControls?.addEventListener('pointerleave', () => {
+    state.carouselHovering = false;
+    scheduleCarousel();
+  });
+  carouselControls?.addEventListener('focusin', () => {
+    state.carouselFocused = true;
+    stopCarouselTimer();
+  });
+  carouselControls?.addEventListener('focusout', (event) => {
+    if (carouselControls.contains(event.relatedTarget)) return;
+    state.carouselFocused = false;
+    scheduleCarousel();
+  });
+
+  carouselPrevious?.addEventListener('click', () => moveCarousel(-1, true));
+  carouselNext?.addEventListener('click', () => moveCarousel(1, true));
+  carouselToggle?.addEventListener('click', () => {
+    state.carouselUserPaused = !state.carouselUserPaused;
+    if (state.carouselUserPaused) stopCarouselTimer();
+    else scheduleCarousel(1200);
+    updateCarouselToggle();
+  });
 
   document.getElementById('lightbox-close-btn')?.addEventListener('click', closeLightbox);
   document.getElementById('lightbox-backdrop')?.addEventListener('click', closeLightbox);
@@ -314,10 +547,21 @@
     updateScroll();
   }, { passive: true });
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) renderFrame(state.currentFrame);
+    if (!document.hidden) {
+      renderFrame(state.currentFrame);
+      scheduleCarousel();
+    } else {
+      stopCarouselTimer();
+    }
+  });
+  reducedMotionQuery.addEventListener?.('change', () => {
+    if (reducedMotionQuery.matches) stopCarouselTimer();
+    else scheduleCarousel();
+    updateCarouselToggle();
   });
 
   resizeCanvas();
+  positionCarousel();
   updateScroll();
   renderGallery();
   preloadInitialFrames();

@@ -95,8 +95,19 @@
       </div>
 
       <!-- 2. Editorial Masonry Photo Gallery -->
-      <div class="gallery-masonry" id="gallery-masonry">
+      <div class="gallery-masonry cinematic-carousel" id="gallery-masonry" role="region" aria-label="Birthday memories" aria-roledescription="carousel" tabindex="0">
         <!-- Rendered dynamically from config.js -->
+      </div>
+
+      <div class="gallery-carousel-controls" role="group" aria-label="Memory carousel controls">
+        <button class="gallery-carousel-button" id="gallery-carousel-prev" type="button" aria-label="Previous memory">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <span class="gallery-carousel-counter mono-font" id="gallery-carousel-counter" aria-live="off" aria-atomic="true">01 / 16</span>
+        <button class="gallery-carousel-button" id="gallery-carousel-next" type="button" aria-label="Next memory">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button class="gallery-carousel-toggle mono-font" id="gallery-carousel-toggle" type="button" aria-pressed="true" aria-label="Pause automatic slideshow">PAUSE</button>
       </div>
 
       <!-- 6. Final Gallery Moment -->
@@ -564,6 +575,10 @@
   <script src="cake3d.js"></script>
   <script src="finale.js"></script>
   <script src="main.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollToPlugin.min.js"></script>
+  <script defer src="site-animations.js"></script>
 </body>
 
 </html>

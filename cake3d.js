@@ -903,10 +903,10 @@
       const interval = setInterval(() => {
         scale -= 0.18;
         if (scale <= 0) {
-          candleObj.flame.scale.set(0, 0, 0);
+          c.flame.scale.set(0, 0, 0);
           clearInterval(interval);
         } else {
-          candleObj.flame.scale.set(scale, scale, scale);
+          c.flame.scale.set(scale, scale, scale);
         }
       }, 20);
     });
