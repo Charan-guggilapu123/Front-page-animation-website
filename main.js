@@ -184,7 +184,8 @@
   function animate() {
     const difference = state.targetFrame - state.currentFrame;
     if (Math.abs(difference) > 0.08) {
-      state.currentFrame += difference * 0.18;
+      const smoothing = reducedMotionQuery.matches ? 1 : 0.09;
+      state.currentFrame += difference * smoothing;
       renderFrame(state.currentFrame);
     }
     window.requestAnimationFrame(animate);

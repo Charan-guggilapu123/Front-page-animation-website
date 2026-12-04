@@ -61,6 +61,104 @@
     return () => progress.remove();
   }
 
+  function setupBirthdayNameScroll() {
+    const section = document.querySelector('#birthday-name-section');
+    const track = section && section.querySelector('.birthday-name-track');
+    if (!section || !track) return;
+
+    const secret = section.querySelector('.birthday-name-secret');
+    const cue = section.querySelector('.birthday-name-cue');
+    const timeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: '+=250%',
+        scrub: 1.6,
+        pin: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true
+      }
+    });
+
+    timeline.fromTo(track, {
+      x: () => window.innerWidth * 0.12
+    }, {
+      x: () => -(track.scrollWidth - window.innerWidth * 0.88),
+      duration: 0.88,
+      ease: 'none'
+    }, 0);
+
+    if (cue) {
+      timeline.to(cue, {
+        autoAlpha: 0,
+        duration: 0.08,
+        ease: 'none'
+      }, 0.82);
+    }
+
+    if (secret) {
+      timeline.fromTo(secret, {
+        autoAlpha: 0
+      }, {
+        autoAlpha: 1,
+        duration: 0.12,
+        ease: 'none'
+      }, 0.88);
+    }
+  }
+
+  function setupCakeCanvasScroll() {
+    const section = document.querySelector('#cake-section');
+    const stage = section && section.querySelector('#cake-stage-wrapper');
+    if (!section || !stage) return;
+
+    gsap.fromTo(stage, {
+      x: () => window.innerWidth * 1.05,
+      autoAlpha: 0.35
+    }, {
+      x: 0,
+      autoAlpha: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: '+=120%',
+        scrub: 1.4,
+        pin: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true
+      }
+    });
+  }
+
+  function setupPageParallax() {
+    const layers = [
+      { selector: '.gallery-intro .intro-heading', distance: 18 },
+      { selector: '.cake-intro .cake-heading', distance: 16 },
+      { selector: '.birthday-finale-opening .birthday-finale-content', distance: 22 },
+      { selector: '.birthday-finale-ending-photo', distance: 30 }
+    ];
+
+    layers.forEach(({ selector, distance }) => {
+      const element = document.querySelector(selector);
+      if (!element) return;
+
+      gsap.fromTo(element, {
+        y: distance
+      }, {
+        y: -distance,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: element,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1.4,
+          invalidateOnRefresh: true
+        }
+      });
+    });
+  }
+
   function setupCameraScroll() {
     const section = document.querySelector('#gallery-camera-scroll');
     if (!section || !window.cameraExperience) return;
@@ -69,7 +167,7 @@
       trigger: section,
       start: 'top top',
       end: () => `+=${Math.max(1, section.offsetHeight - window.innerHeight)}`,
-      scrub: 1,
+      scrub: 1.4,
       invalidateOnRefresh: true,
       onUpdate: (self) => window.cameraExperience.setProgress(self.progress)
     });
@@ -348,12 +446,17 @@
   responsiveAnimations.add({
     compact: '(max-width: 700px)',
     wide: '(min-width: 701px)',
+    cakeWide: '(min-width: 900px)',
     reduced: '(prefers-reduced-motion: reduce)'
   }, (context) => {
     if (context.conditions.reduced) return undefined;
 
     const distance = context.conditions.compact ? 16 : 30;
     const duration = context.conditions.compact ? 0.6 : 0.82;
+
+    setupBirthdayNameScroll();
+    setupPageParallax();
+    if (context.conditions.cakeWide) setupCakeCanvasScroll();
 
     if (document.querySelector('.animation-section')) {
       animateReveal(
@@ -364,7 +467,6 @@
         0.08
       );
       animateReveal('.gallery-finale-moment .finale-quote-card', '#gallery-finale-moment', distance, duration);
-      animateReveal('.cake-stage-wrapper', '#cake-section', distance, duration);
       animateReveal('.birthday-finale-wishes-inner', '#birthday-finale-wishes', distance, duration);
 
       const gallery = document.querySelector('#gallery-masonry');

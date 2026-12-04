@@ -786,6 +786,7 @@
       prevMouseX = e.touches[0].clientX;
       prevMouseY = e.touches[0].clientY;
 
+      if (Math.abs(deltaY) > Math.abs(deltaX)) return;
       targetRotationY += deltaX * 0.008;
       targetRotationX += deltaY * 0.005;
       targetRotationX = Math.max(-0.25, Math.min(0.65, targetRotationX));
@@ -797,6 +798,7 @@
 
     // Scroll Zoom
     container.addEventListener('wheel', (e) => {
+      if (!e.ctrlKey) return;
       e.preventDefault();
       targetCameraDistance += e.deltaY * 0.005;
       targetCameraDistance = Math.max(5.8, Math.min(12.5, targetCameraDistance));
