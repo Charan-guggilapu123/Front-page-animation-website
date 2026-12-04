@@ -22,91 +22,91 @@ const CONFIG = {
   // Section 2: Our Memories Photo Gallery
   gallery: [
     {
-      src: 'assets/images/gallery/photo-01.jpg',
+      src: 'assets/images/gallery/photo-01.jpeg',
       title: 'That Beautiful Smile',
       caption: 'The moment that made the entire universe pause and shine a little brighter.',
       date: 'Special Memories',
       aspect: 'portrait'
     },
     {
-      src: 'assets/images/gallery/photo-02.jpg',
+      src: 'assets/images/gallery/photo-02.jpeg',
       title: 'A Moment Worth Remembering',
       caption: 'Lost in the rhythm of laughter, making memories that time can never fade.',
       date: 'Sweet Moments',
       aspect: 'landscape'
     },
     {
-      src: 'assets/images/gallery/photo-03.jpg',
+      src: 'assets/images/gallery/photo-03.jpeg',
       title: 'My Favourite View',
       caption: 'In every crowd, my eyes will always search for you and find home.',
       date: 'Pure Happiness',
       aspect: 'portrait'
     },
     {
-      src: 'assets/images/gallery/photo-04.jpg',
+      src: 'assets/images/gallery/photo-04.jpeg',
       title: 'Forever in My Memories',
       caption: 'A quiet afternoon, gentle words, and a bond that only grows deeper with time.',
       date: 'Unforgettable Days',
       aspect: 'square'
     },
     {
-      src: 'assets/images/gallery/photo-05.jpg',
+      src: 'assets/images/gallery/photo-05.jpeg',
       title: 'Radiance & Grace',
       caption: 'Your effortless poise brings warmth to every single day we share.',
       date: 'Treasured Times',
       aspect: 'portrait'
     },
     {
-      src: 'assets/images/gallery/photo-06.jpg',
+      src: 'assets/images/gallery/photo-06.jpeg',
       title: 'Stolen Whispers',
       caption: 'When silence speaks louder than any word could ever articulate.',
       date: 'Golden Hours',
       aspect: 'landscape'
     },
     {
-      src: 'assets/images/gallery/photo-07.jpg',
+      src: 'assets/images/gallery/photo-07.jpeg',
       title: 'Heart Full of Stars',
       caption: 'Some souls illuminate everything they touch — you are one of them.',
       date: 'Under The Sky',
       aspect: 'portrait'
     },
     {
-      src: 'assets/images/gallery/photo-08.jpg',
+      src: 'assets/images/gallery/photo-08.jpeg',
       title: 'The Sweetest Chapters',
       caption: 'Every page with you is an adventure written in golden sunlight.',
       date: 'Forever & Always',
       aspect: 'square'
     },
     {
-      src: 'assets/images/gallery/photo-09.jpg',
+      src: 'assets/images/gallery/photo-09.jpeg',
       title: 'Gentle Glow',
       caption: 'A smile that lights up the darkest rooms and makes hearts feel at peace.',
       date: 'Serene Days',
       aspect: 'portrait'
     },
     {
-      src: 'assets/images/gallery/photo-10.jpg',
+      src: 'assets/images/gallery/photo-10.jpeg',
       title: 'Moments Like Poetry',
       caption: 'Every glance holds a stanza, every smile a verse in our story.',
       date: 'Written in the Stars',
       aspect: 'landscape'
     },
     {
-      src: 'assets/images/gallery/photo-11.jpg',
+      src: 'assets/images/gallery/photo-11.jpeg',
       title: 'Infinite Grace',
       caption: 'Surrounded by flowers, yet you remain the most stunning blooms of all.',
       date: 'In Bloom',
       aspect: 'portrait'
     },
     {
-      src: 'assets/images/gallery/photo-12.jpg',
+      src: 'assets/images/gallery/photo-12.jpeg',
       title: 'Laughter Caught on Film',
       caption: 'The kind of joy that bubbles effortlessly and stays forever.',
       date: 'Cherished Times',
       aspect: 'square'
     },
     {
-      src: 'assets/images/gallery/photo-13.jpg',
+      src: 'assets/images/gallery/photo-13.jpeg',
       title: 'Quiet Reflections',
       caption: 'In the gentle stillness, realizing how extraordinarily lucky I am.',
       date: 'Peaceful Moments',

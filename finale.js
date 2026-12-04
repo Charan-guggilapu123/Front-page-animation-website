@@ -9,6 +9,17 @@
   const wishButton = document.getElementById('birthday-finale-replay');
   const celebrateButton = document.getElementById('birthday-finale-celebrate');
   const wishStatus = document.getElementById('birthday-finale-status');
+  const ending = document.getElementById('birthday-finale-ending');
+  const endingPhoto = document.getElementById('birthday-finale-ending-photo');
+  const endingPage = document.getElementById('birthday-finale-ending-page');
+  const endingScratch = document.getElementById('birthday-finale-ending-scratch');
+  const endingMask = document.getElementById('birthday-finale-ending-mask');
+  const endingMaskBase = document.getElementById('birthday-finale-ending-mask-base');
+  const endingMaskStrokes = document.getElementById('birthday-finale-ending-mask-strokes');
+  const endingStatus = document.getElementById('birthday-finale-ending-status');
+  const scratchCoverageCanvas = document.createElement('canvas');
+  const scratchCoverageContext = scratchCoverageCanvas.getContext('2d', { willReadFrequently: true });
+  const svgNamespace = 'http://www.w3.org/2000/svg';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const state = {
     visible: false,
@@ -20,9 +31,15 @@
     petals: [],
     dust: [],
     butterflies: [],
-    sparks: []
+    sparks: [],
+    scratchStrokes: [],
+    scratchStroke: null,
+    scratchRevealed: false,
+    scratchPointerId: null,
+    scratchWidth: 0,
+    scratchHeight: 0
   };
-  const petalColors = ['#e8a0ad', '#f4c6a5', '#fff5df', '#d8b978'];
+  const petalColors = ['#b8ddb9', '#8db694', '#ffffff', '#dcefe1'];
 
   function resizeCanvas() {
     if (!canvas || !context) return;
@@ -50,7 +67,7 @@
       speed: 9 + Math.random() * 15,
       direction: index % 2 === 0 ? 1 : -1,
       size: 0.72 + Math.random() * 0.35,
-      hue: index % 2 === 0 ? '#fff1cf' : '#f1d8b5'
+      hue: index % 2 === 0 ? '#f4fbf5' : '#c7e2cc'
     }));
   }
 
@@ -124,8 +141,8 @@
     const y = particle.y + Math.cos(timestamp * 0.00017 + particle.phase) * particle.drift * 0.6;
     context.save();
     context.globalAlpha = 0.12 + glow * 0.4;
-    context.fillStyle = '#fff0cc';
-    context.shadowColor = '#f6d184';
+    context.fillStyle = '#f4fbf5';
+    context.shadowColor = '#a9cfae';
     context.shadowBlur = 7 + glow * 9;
     context.beginPath();
     context.arc(x, y, particle.size * (0.7 + glow * 0.7), 0, Math.PI * 2);
@@ -175,7 +192,7 @@
     context.scale(butterfly.size, butterfly.size);
     context.globalAlpha = 0.68;
     context.fillStyle = butterfly.hue;
-    context.shadowColor = 'rgba(255, 235, 193, 0.5)';
+    context.shadowColor = 'rgba(213, 235, 219, 0.5)';
     context.shadowBlur = 8;
     context.save();
     context.scale(wingScale, 1);
@@ -190,7 +207,7 @@
     context.closePath();
     context.fill();
     context.restore();
-    context.strokeStyle = 'rgba(62, 55, 39, 0.68)';
+    context.strokeStyle = 'rgba(42, 59, 47, 0.68)';
     context.lineWidth = 1.1;
     context.beginPath();
     context.moveTo(0, -3);
@@ -270,7 +287,7 @@
         size: 2 + Math.random() * 3,
         rotation: Math.random() * Math.PI,
         spin: (Math.random() - 0.5) * 4,
-        color: Math.random() > 0.5 ? '#d8b978' : '#fff5df',
+        color: Math.random() > 0.5 ? '#8db694' : '#ffffff',
         life,
         maxLife: life
       };
@@ -282,6 +299,178 @@
     window.setTimeout(() => section.classList.remove('is-celebrating'), 1700);
     wishStatus.textContent = 'A little celebration, just for you!';
     startAnimation();
+  }
+
+  function drawScratchPath(targetContext, points, width, height, brushSize) {
+    if (!targetContext || points.length === 0) return;
+    targetContext.save();
+    targetContext.globalCompositeOperation = 'source-over';
+    targetContext.lineWidth = brushSize;
+    targetContext.lineCap = 'round';
+    targetContext.lineJoin = 'round';
+
+    if (points.length === 1) {
+      targetContext.beginPath();
+      targetContext.arc(points[0].x * width, points[0].y * height, brushSize / 2, 0, Math.PI * 2);
+      targetContext.fillStyle = '#fff';
+      targetContext.fill();
+    } else {
+      targetContext.beginPath();
+      targetContext.moveTo(points[0].x * width, points[0].y * height);
+      for (let index = 1; index < points.length; index += 1) {
+        targetContext.lineTo(points[index].x * width, points[index].y * height);
+      }
+      targetContext.strokeStyle = '#fff';
+      targetContext.stroke();
+    }
+
+    targetContext.restore();
+  }
+
+  function scratchBrushSize() {
+    return Math.min(76, Math.max(44, state.scratchWidth * 0.05));
+  }
+
+  function scratchPathData(points) {
+    const coordinates = points.map((point) => ({
+      x: point.x * state.scratchWidth,
+      y: point.y * state.scratchHeight
+    }));
+    if (coordinates.length === 1) {
+      return `M ${coordinates[0].x} ${coordinates[0].y} l 0.01 0`;
+    }
+    return coordinates.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`).join(' ');
+  }
+
+  function updateScratchMaskPath(stroke) {
+    stroke.path.setAttribute('d', scratchPathData(stroke.points));
+    stroke.path.setAttribute('stroke-width', scratchBrushSize());
+  }
+
+  function resizeEndingScratch() {
+    if (!ending || !endingScratch || !endingMask || !endingMaskBase || !endingMaskStrokes || state.scratchRevealed) return;
+    const bounds = ending.getBoundingClientRect();
+    const width = Math.max(1, bounds.width);
+    const height = Math.max(1, bounds.height);
+    state.scratchWidth = width;
+    state.scratchHeight = height;
+
+    endingMask.setAttribute('x', '0');
+    endingMask.setAttribute('y', '0');
+    endingMask.setAttribute('width', width);
+    endingMask.setAttribute('height', height);
+    endingMaskBase.setAttribute('width', width);
+    endingMaskBase.setAttribute('height', height);
+    endingMaskStrokes.replaceChildren();
+
+    state.scratchStrokes.forEach((stroke) => {
+      const path = document.createElementNS(svgNamespace, 'path');
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', '#000');
+      path.setAttribute('stroke-linecap', 'round');
+      path.setAttribute('stroke-linejoin', 'round');
+      stroke.path = path;
+      endingMaskStrokes.appendChild(path);
+      updateScratchMaskPath(stroke);
+    });
+
+    if (!scratchCoverageContext) return;
+    const coverageWidth = 140;
+    const coverageHeight = Math.max(60, Math.round(coverageWidth * height / width));
+    scratchCoverageCanvas.width = coverageWidth;
+    scratchCoverageCanvas.height = coverageHeight;
+    scratchCoverageContext.setTransform(coverageWidth / width, 0, 0, coverageHeight / height, 0, 0);
+    state.scratchStrokes.forEach((stroke) => {
+      drawScratchPath(scratchCoverageContext, stroke.points, width, height, scratchBrushSize());
+    });
+  }
+
+  function completeScratchReveal() {
+    if (state.scratchRevealed) return;
+    state.scratchRevealed = true;
+    state.scratchStroke = null;
+    endingMaskBase.setAttribute('fill', '#000');
+    ending.classList.add('has-scratch-reveal');
+    endingPage.setAttribute('aria-hidden', 'true');
+    endingPhoto.removeAttribute('aria-hidden');
+    if (endingStatus) endingStatus.textContent = 'The hidden birthday photo is revealed.';
+    endingScratch.hidden = true;
+  }
+
+  function scratchPoint(event) {
+    const bounds = endingScratch.getBoundingClientRect();
+    return {
+      x: Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)),
+      y: Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height))
+    };
+  }
+
+  function checkScratchCoverage() {
+    if (!scratchCoverageContext) return;
+    const pixels = scratchCoverageContext.getImageData(
+      0,
+      0,
+      scratchCoverageCanvas.width,
+      scratchCoverageCanvas.height
+    ).data;
+    let scratchedPixels = 0;
+    for (let index = 3; index < pixels.length; index += 4) {
+      if (pixels[index] > 0) scratchedPixels += 1;
+    }
+    if (scratchedPixels / (pixels.length / 4) >= 0.995) completeScratchReveal();
+  }
+
+  function setupEndingScratch() {
+    if (!ending || !endingPhoto || !endingPage || !endingScratch || !endingMask || !endingMaskBase || !endingMaskStrokes) return;
+    resizeEndingScratch();
+    window.addEventListener('resize', resizeEndingScratch, { passive: true });
+
+    endingScratch.addEventListener('pointerdown', (event) => {
+      if (state.scratchRevealed || event.button > 0) return;
+      event.preventDefault();
+      const point = scratchPoint(event);
+      const path = document.createElementNS(svgNamespace, 'path');
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', '#000');
+      path.setAttribute('stroke-linecap', 'round');
+      path.setAttribute('stroke-linejoin', 'round');
+      const stroke = { points: [point], path };
+      state.scratchStroke = stroke;
+      state.scratchPointerId = event.pointerId;
+      state.scratchStrokes.push(stroke);
+      endingMaskStrokes.appendChild(path);
+      updateScratchMaskPath(stroke);
+      drawScratchPath(scratchCoverageContext, stroke.points, state.scratchWidth, state.scratchHeight, scratchBrushSize());
+      endingScratch.setPointerCapture(event.pointerId);
+    });
+
+    endingScratch.addEventListener('pointermove', (event) => {
+      if (!state.scratchStroke || state.scratchRevealed || event.pointerId !== state.scratchPointerId) return;
+      const previous = state.scratchStroke.points[state.scratchStroke.points.length - 1];
+      const point = scratchPoint(event);
+      const distance = Math.hypot(
+        (point.x - previous.x) * state.scratchWidth,
+        (point.y - previous.y) * state.scratchHeight
+      );
+      if (distance < 2) return;
+      state.scratchStroke.points.push(point);
+      updateScratchMaskPath(state.scratchStroke);
+      drawScratchPath(scratchCoverageContext, [previous, point], state.scratchWidth, state.scratchHeight, scratchBrushSize());
+    });
+
+    const finishScratch = (event) => {
+      if (!state.scratchStroke || event.pointerId !== state.scratchPointerId) return;
+      state.scratchStroke = null;
+      state.scratchPointerId = null;
+      checkScratchCoverage();
+    };
+    endingScratch.addEventListener('pointerup', finishScratch);
+    endingScratch.addEventListener('pointercancel', finishScratch);
+    endingScratch.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      completeScratchReveal();
+    });
   }
 
   function prepareLetterReveal() {
@@ -336,21 +525,12 @@
 
     if (wishButton) wishButton.addEventListener('click', replayWish);
     if (celebrateButton) celebrateButton.addEventListener('click', celebrate);
+    setupEndingScratch();
 
     section.addEventListener('click', (event) => {
-      if (event.target.closest('button, a')) return;
+      if (event.target.closest('button, a, .birthday-finale-ending-scratch')) return;
       releasePetals(event.clientX, event.clientY, 200);
     });
-
-    section.addEventListener('pointermove', (event) => {
-      if (event.pointerType === 'touch') return;
-      const bounds = section.getBoundingClientRect();
-      section.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`);
-      section.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`);
-      section.classList.add('has-pointer');
-    }, { passive: true });
-
-    section.addEventListener('pointerleave', () => section.classList.remove('has-pointer'));
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {

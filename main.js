@@ -116,7 +116,7 @@
     const frame = Math.min(frameCount, Math.max(1, Math.round(index)));
     context.fillStyle = typeof getThemeColor === 'function'
       ? getThemeColor('background')
-      : '#101b14';
+      : '#f7fbf7';
     context.fillRect(0, 0, state.width, state.height);
 
     const image = getAvailableFrame(frame);

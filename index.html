@@ -70,7 +70,7 @@
   </button>
 
   <!-- =========================================================================
-       PAGE 2: OUR MEMORIES PHOTO GALLERY (Editorial Masonry & Lightbox)
+       PAGE 2: OUR MEMORIES 3D CAMERA GALLERY
        ========================================================================= -->
   <section class="gallery-section" id="gallery-section">
     <div class="gallery-container">
@@ -94,20 +94,25 @@
         </div>
       </div>
 
-      <!-- 2. Editorial Masonry Photo Gallery -->
-      <div class="gallery-masonry cinematic-carousel" id="gallery-masonry" role="region" aria-label="Birthday memories" aria-roledescription="carousel" tabindex="0">
-        <!-- Rendered dynamically from config.js -->
-      </div>
-
-      <div class="gallery-carousel-controls" role="group" aria-label="Memory carousel controls">
-        <button class="gallery-carousel-button" id="gallery-carousel-prev" type="button" aria-label="Previous memory">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-        </button>
-        <span class="gallery-carousel-counter mono-font" id="gallery-carousel-counter" aria-live="off" aria-atomic="true">01 / 16</span>
-        <button class="gallery-carousel-button" id="gallery-carousel-next" type="button" aria-label="Next memory">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
-        <button class="gallery-carousel-toggle mono-font" id="gallery-carousel-toggle" type="button" aria-pressed="true" aria-label="Pause automatic slideshow">PAUSE</button>
+      <!-- Scroll-driven camera gallery; its LCD reuses CONFIG.gallery photos. -->
+      <div class="gallery-camera-scroll" id="gallery-camera-scroll">
+        <div class="gallery-camera-sticky">
+          <canvas
+            class="gallery-camera-canvas"
+            id="gallery-camera-canvas"
+            role="img"
+            aria-label="A light-green 3D compact camera. Scroll to turn it around, then use its physical rear buttons to browse the photo gallery."></canvas>
+          <div class="gallery-camera-viewer" id="gallery-camera-viewer" aria-hidden="true">
+            <div class="gallery-camera-viewer-backdrop" id="gallery-camera-viewer-backdrop"></div>
+            <img class="gallery-camera-viewer-image" id="gallery-camera-viewer-image" alt="">
+            <span class="sr-only" id="gallery-camera-viewer-status" role="status" aria-live="polite"></span>
+          </div>
+          <div class="gallery-camera-caption" aria-hidden="true">
+            <span class="mono-font">A LITTLE CAMERA. A WORLD OF MEMORIES.</span>
+            <span class="gallery-camera-counter mono-font" id="gallery-camera-counter">SCROLL TO TURN</span>
+          </div>
+          <div class="gallery-camera-scroll-cue mono-font" aria-hidden="true">SCROLL TO TURN</div>
+        </div>
       </div>
 
       <!-- 6. Final Gallery Moment -->
@@ -422,14 +427,6 @@
     <div class="birthday-finale-vignette" aria-hidden="true"></div>
 
     <div class="birthday-finale-opening">
-      <div class="birthday-finale-landscape" aria-hidden="true">
-        <span class="finale-sun"></span>
-        <span class="finale-ridge finale-ridge--far"></span>
-        <span class="finale-ridge finale-ridge--near"></span>
-        <span class="finale-meadow"></span>
-        <span class="finale-wildflowers"></span>
-      </div>
-
       <div class="birthday-finale-content">
         <p class="birthday-finale-eyebrow finale-reveal mono-font">A GARDEN OF GOOD WISHES</p>
         <p class="birthday-finale-date finale-reveal mono-font">FOR A BRIGHT NEW YEAR</p>
@@ -454,13 +451,13 @@
           <svg viewBox="0 0 240 340" role="presentation">
             <defs>
               <radialGradient id="final-rose-petal" cx="48%" cy="30%" r="74%">
-                <stop offset="0" stop-color="#fff5df"/>
-                <stop offset=".48" stop-color="#e8a0ad"/>
-                <stop offset="1" stop-color="#a84f4a"/>
+                <stop offset="0" stop-color="#fafffb"/>
+                <stop offset=".48" stop-color="#a8d1ad"/>
+                <stop offset="1" stop-color="#4b7f55"/>
               </radialGradient>
               <radialGradient id="final-rose-center" cx="45%" cy="35%" r="70%">
-                <stop offset="0" stop-color="#fff2a8"/>
-                <stop offset="1" stop-color="#b79b60"/>
+                <stop offset="0" stop-color="#f1f8f2"/>
+                <stop offset="1" stop-color="#6b9b74"/>
               </radialGradient>
             </defs>
             <path class="final-rose-stem" d="M120 328 C121 276 115 229 120 175"/>
@@ -493,17 +490,46 @@
           <p class="birthday-finale-status" id="birthday-finale-status" role="status" aria-live="polite"></p>
         </div>
       </div>
+
     </section>
 
-    <footer class="birthday-finale-ending">
-      <div class="birthday-finale-ending-landscape" aria-hidden="true"></div>
-      <div class="birthday-finale-ending-content finale-reveal">
-        <p class="birthday-finale-ending-kicker mono-font">UNTIL THE NEXT BEAUTIFUL BEGINNING</p>
-        <h2>KEEP SHINING.<br>KEEP SMILING.<br><em>KEEP BEING YOU.</em></h2>
-        <p class="birthday-finale-signoff">With warm wishes, always.</p>
-        <span class="birthday-finale-ending-rule" aria-hidden="true"></span>
-        <p class="birthday-finale-footer mono-font">END OF THE PUBLIC CELEBRATION</p>
+    <footer class="birthday-finale-ending" id="birthday-finale-ending">
+      <img
+        class="birthday-finale-ending-photo"
+        id="birthday-finale-ending-photo"
+        src="assets/images/Emerald Saree Botanical Portrait Collage.png"
+        alt="A floral collage of Minni in her emerald saree"
+        aria-hidden="true"
+        draggable="false">
+      <div class="birthday-finale-ending-page" id="birthday-finale-ending-page">
+        <div class="birthday-finale-ending-landscape" aria-hidden="true"></div>
+        <div class="birthday-finale-ending-content finale-reveal">
+          <p class="birthday-finale-ending-kicker mono-font">UNTIL THE NEXT BEAUTIFUL BEGINNING</p>
+          <h2>KEEP SHINING.<br>KEEP SMILING.<br><em>KEEP BEING YOU.</em></h2>
+          <p class="birthday-finale-signoff">With warm wishes, always.</p>
+          <span class="birthday-finale-ending-rule" aria-hidden="true"></span>
+          <p class="birthday-finale-footer mono-font">END OF THE PUBLIC CELEBRATION</p>
+        </div>
       </div>
+      <canvas
+        class="birthday-finale-ending-scratch"
+        id="birthday-finale-ending-scratch"
+        role="button"
+        tabindex="0"
+        aria-label="Scratch the final page to reveal a birthday photo"></canvas>
+      <svg class="birthday-finale-ending-mask-defs" aria-hidden="true" focusable="false">
+        <defs>
+          <mask
+            id="birthday-finale-ending-mask"
+            maskUnits="userSpaceOnUse"
+            maskContentUnits="userSpaceOnUse"
+            mask-type="luminance">
+            <rect id="birthday-finale-ending-mask-base" x="0" y="0" fill="#fff"/>
+            <g id="birthday-finale-ending-mask-strokes"></g>
+          </mask>
+        </defs>
+      </svg>
+      <span class="sr-only" id="birthday-finale-ending-status" role="status" aria-live="polite"></span>
     </footer>
   </section>
 
@@ -568,6 +594,7 @@
   </div>
 
   <script src="assets/js/three.min.js"></script>
+  <script src="camera-gallery.js"></script>
   <script src="config.js"></script>
   <script src="private/private-config.js"></script>
   <script src="private-access.js"></script>
@@ -575,6 +602,7 @@
   <script src="cake3d.js"></script>
   <script src="finale.js"></script>
   <script src="main.js"></script>
+  <script src="gallery-camera.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollToPlugin.min.js"></script>

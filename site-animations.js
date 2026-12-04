@@ -47,7 +47,7 @@
       'pointer-events:none',
       'transform:scaleX(0)',
       'transform-origin:left center',
-      'background:linear-gradient(90deg,#d8b978,#e8a0ad)'
+      'background:linear-gradient(90deg,#4b7f55,#a9cfae)'
     ].join(';');
     document.body.appendChild(progress);
 
@@ -59,6 +59,21 @@
     });
 
     return () => progress.remove();
+  }
+
+  function setupCameraScroll() {
+    const section = document.querySelector('#gallery-camera-scroll');
+    if (!section || !window.cameraExperience) return;
+
+    ScrollTrigger.create({
+      trigger: section,
+      start: 'top top',
+      end: () => `+=${Math.max(1, section.offsetHeight - window.innerHeight)}`,
+      scrub: 1,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => window.cameraExperience.setProgress(self.progress)
+    });
+    window.cameraScrollTriggerEnabled = true;
   }
 
   function animateModalTargets(modal, targets, isOpen) {
@@ -317,7 +332,7 @@
         'inset:0',
         'z-index:9999',
         'pointer-events:none',
-        'background:var(--color-private-background-deep,#0b0d13)',
+        'background:var(--color-private-background-deep,#e8f2ea)',
         'opacity:0'
       ].join(';');
       document.body.appendChild(overlay);
@@ -438,6 +453,7 @@
   });
 
   setupModalAnimations();
+  setupCameraScroll();
   setupStageAnimations();
   setupNewlyVisibleControls();
   setupButtonFeedback();

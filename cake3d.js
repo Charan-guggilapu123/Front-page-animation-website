@@ -57,8 +57,9 @@
   let targetRotationX = 0.15;
   let currentRotationY = 0.45;
   let currentRotationX = 0.15;
-  let targetCameraDistance = 8.8;
-  let currentCameraDistance = 8.8;
+  const defaultCameraDistance = window.innerWidth <= 600 ? 9.2 : 7.9;
+  let targetCameraDistance = defaultCameraDistance;
+  let currentCameraDistance = defaultCameraDistance;
 
   // Flow State
   let candlesLit = false;
@@ -79,8 +80,8 @@
 
     // Scene
     scene = new THREE.Scene();
-    scene.background = new THREE.Color(getThemeColor('burgundy-shade-02'));
-    scene.fog = new THREE.FogExp2(getThemeColor('burgundy-shade-02'), 0.045);
+    scene.background = new THREE.Color(getThemeColor('night-shade-03'));
+    scene.fog = new THREE.FogExp2(getThemeColor('night-shade-03'), 0.045);
 
     // Camera
     camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
@@ -98,7 +99,7 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.0;
 
     // Master Group
     cakeGroup = new THREE.Group();
@@ -130,7 +131,7 @@
   // =========================================================================
   function setupLighting() {
     // Ambient soft mood
-    ambientLight = new THREE.AmbientLight(getThemeColor('burgundy-shade-13'), 0.65);
+    ambientLight = new THREE.AmbientLight(getThemeColor('botanical-shade-08'), 0.75);
     scene.add(ambientLight);
 
     // Main Warm SpotLight (above-front)
@@ -265,13 +266,13 @@
       metalness: 0.04
     });
 
-    const blushFrostingMat = new THREE.MeshStandardMaterial({
-      color: getThemeColor('accent'),
+    const mintFrostingMat = new THREE.MeshStandardMaterial({
+      color: getThemeColor('rose-shade-28'),
       roughness: 0.38,
       metalness: 0.05
     });
 
-    const roseFrostingMat = new THREE.MeshStandardMaterial({
+    const sageFrostingMat = new THREE.MeshStandardMaterial({
       color: getThemeColor('primary'),
       roughness: 0.35,
       metalness: 0.06
@@ -313,10 +314,10 @@
     cakeGroup.add(pedestalFoot);
 
     // -----------------------------------------------------------------------
-    // 2. Tier 1 (Base Tier - Ivory)
+    // 2. Tier 1 (Base Tier - Mint)
     // -----------------------------------------------------------------------
     const tier1Geo = new THREE.CylinderGeometry(2.2, 2.2, 0.95, 64);
-    const tier1Mesh = new THREE.Mesh(tier1Geo, ivoryFrostingMat);
+    const tier1Mesh = new THREE.Mesh(tier1Geo, mintFrostingMat);
     tier1Mesh.position.y = -0.68;
     tier1Mesh.castShadow = true;
     tier1Mesh.receiveShadow = true;
@@ -332,18 +333,18 @@
       cakeGroup.add(bead);
     }
 
-    // Tier 1 Top scalloped piping trim (Blush)
+    // Tier 1 Top scalloped piping trim (Sage)
     const t1PipingGeo = new THREE.TorusGeometry(2.2, 0.045, 16, 64);
-    const t1Piping = new THREE.Mesh(t1PipingGeo, blushFrostingMat);
+    const t1Piping = new THREE.Mesh(t1PipingGeo, sageFrostingMat);
     t1Piping.rotation.x = Math.PI / 2;
     t1Piping.position.y = -0.21;
     cakeGroup.add(t1Piping);
 
     // -----------------------------------------------------------------------
-    // 3. Tier 2 (Middle Tier - Blush Pink with Gold Inscription)
+    // 3. Tier 2 (Middle Tier - Sage Green with Inscription)
     // -----------------------------------------------------------------------
     const tier2Geo = new THREE.CylinderGeometry(1.65, 1.65, 0.88, 64);
-    const tier2Mesh = new THREE.Mesh(tier2Geo, blushFrostingMat);
+    const tier2Mesh = new THREE.Mesh(tier2Geo, sageFrostingMat);
     tier2Mesh.position.y = 0.24;
     tier2Mesh.castShadow = true;
     tier2Mesh.receiveShadow = true;
@@ -369,7 +370,7 @@
     cakeGroup.add(t2GoldRing);
 
     // Tier 2 Top rose piping trim
-    const t2TopTrim = new THREE.Mesh(t2GoldRingGeo, roseFrostingMat);
+    const t2TopTrim = new THREE.Mesh(t2GoldRingGeo, mintFrostingMat);
     t2TopTrim.rotation.x = Math.PI / 2;
     t2TopTrim.position.y = 0.67;
     cakeGroup.add(t2TopTrim);
@@ -439,7 +440,7 @@
     const t3BeadGeo = new THREE.SphereGeometry(0.038, 12, 12);
     for (let i = 0; i < t3TopBeads; i++) {
       const angle = (i / t3TopBeads) * Math.PI * 2;
-      const bead = new THREE.Mesh(t3BeadGeo, blushFrostingMat);
+      const bead = new THREE.Mesh(t3BeadGeo, mintFrostingMat);
       bead.position.set(Math.cos(angle) * 1.12, 1.48, Math.sin(angle) * 1.12);
       cakeGroup.add(bead);
     }
@@ -806,7 +807,7 @@
       btnReset.addEventListener('click', () => {
         targetRotationY = 0.45;
         targetRotationX = 0.15;
-        targetCameraDistance = 8.8;
+        targetCameraDistance = defaultCameraDistance;
       });
     }
 
@@ -1126,7 +1127,7 @@
       // Re-center cake
       targetRotationY = 0.45;
       targetRotationX = 0.15;
-      targetCameraDistance = 8.8;
+      targetCameraDistance = defaultCameraDistance;
     });
   }
 
@@ -1186,7 +1187,7 @@
     // Smooth camera distance zoom
     currentCameraDistance += (targetCameraDistance - currentCameraDistance) * 0.1;
     camera.position.z = currentCameraDistance;
-    camera.lookAt(0, 0.4, 0);
+    camera.lookAt(0, 0.55, 0);
 
     const time = timestamp * 0.001;
 

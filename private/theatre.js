@@ -115,16 +115,16 @@
     sign.height = 360;
     const context = sign.getContext('2d');
     if (!context) throw new Error('Could not draw the theatre sign.');
-    context.fillStyle = '#ead9bc';
+    context.fillStyle = '#cbdbcf';
     context.fillRect(0, 0, sign.width, sign.height);
-    context.strokeStyle = '#87673f';
+    context.strokeStyle = '#53735c';
     context.lineWidth = 6;
     context.strokeRect(14, 14, sign.width - 28, sign.height - 28);
     context.textAlign = 'center';
-    context.fillStyle = '#261a18';
+    context.fillStyle = '#1a241d';
     context.font = '600 78px Georgia, serif';
     context.fillText(title, sign.width / 2, 160);
-    context.fillStyle = '#674d35';
+    context.fillStyle = '#425a48';
     context.font = '600 30px Georgia, serif';
     context.fillText(subtitle, sign.width / 2, 226);
     const texture = new THREE.CanvasTexture(sign);
@@ -140,12 +140,12 @@
     if (!context) throw new Error('Could not draw a theatre poster.');
     context.fillStyle = '#181316';
     context.fillRect(0, 0, canvasElement.width, canvasElement.height);
-    context.fillStyle = '#e4d3b3';
+    context.fillStyle = '#c3d4c8';
     context.fillRect(22, 22, 468, 724);
-    context.fillStyle = '#312022';
+    context.fillStyle = '#222f25';
     context.fillRect(36, 36, 440, 620);
     context.textAlign = 'center';
-    context.fillStyle = '#f2d9ab';
+    context.fillStyle = '#c4d9c9';
     context.font = '600 25px Georgia, serif';
     context.fillText('A NIGHT OF', 256, 690);
     context.font = '600 34px Georgia, serif';
@@ -171,7 +171,7 @@
         target.width,
         target.height
       );
-      context.strokeStyle = '#dbc08c';
+      context.strokeStyle = '#a6c1ad';
       context.lineWidth = 4;
       context.strokeRect(target.x, target.y, target.width, target.height);
       texture.needsUpdate = true;
@@ -208,17 +208,17 @@
     gradient.addColorStop(1, '#08090b');
     context.fillStyle = gradient;
     context.fillRect(0, 0, screen.width, screen.height);
-    context.strokeStyle = 'rgba(230, 201, 151, .65)';
+    context.strokeStyle = 'rgba(167, 214, 180, .65)';
     context.lineWidth = 3;
     context.strokeRect(48, 48, screen.width - 96, screen.height - 96);
     context.textAlign = 'center';
-    context.fillStyle = '#e6c997';
+    context.fillStyle = '#b1ccb8';
     context.font = '28px Georgia, serif';
     context.fillText(title, screen.width / 2, 330);
-    context.fillStyle = '#fff8ed';
+    context.fillStyle = '#f4f8f5';
     context.font = '64px Georgia, serif';
     context.fillText(subtitle, screen.width / 2, 410);
-    context.fillStyle = 'rgba(230, 201, 151, .72)';
+    context.fillStyle = 'rgba(167, 214, 180, .72)';
     context.font = '25px Georgia, serif';
     context.fillText('A PRIVATE COLLECTION OF MOMENTS', screen.width / 2, 485);
     const texture = new THREE.CanvasTexture(screen);
@@ -256,47 +256,47 @@
       0,
       isGlass
         ? material('glass', 0x7d8d85, { transparent: true, opacity: 0.25, roughness: 0.18, metalness: 0.22 })
-        : material('door-wood', 0x30202a, { roughness: 0.52, metalness: 0.12 }),
+        : material('door-wood', 0x222e25, { roughness: 0.52, metalness: 0.12 }),
       false
     );
     panel.castShadow = false;
     for (let frameIndex = -1; frameIndex <= 1; frameIndex += 1) {
       if (frameIndex !== 0 || !isGlass) {
         addBox(pivot, 0.08, 4.35, 0.2, direction * doorWidth / 2 + frameIndex * 0.82, 2.2, 0.08,
-          material('door-trim', 0x9a774e, { metalness: 0.56, roughness: 0.38 }));
+          material('door-trim', 0x61876b, { metalness: 0.56, roughness: 0.38 }));
       }
     }
     addBox(pivot, 0.12, 0.12, 0.27, direction * (doorWidth - 0.22), 2.15, 0.2,
-      material('brass-hardware', 0xc3a36a, { metalness: 0.68, roughness: 0.28 }));
+      material('brass-hardware', 0x86a78f, { metalness: 0.68, roughness: 0.28 }));
     return pivot;
   }
 
   function addPoster(x, photoPath, label, index) {
-    const frameMaterial = material('poster-frame', 0x9a7849, { metalness: 0.58, roughness: 0.32 });
+    const frameMaterial = material('poster-frame', 0x5f8469, { metalness: 0.58, roughness: 0.32 });
     addBox(scene, 3.25, 4.55, 0.36, x, 4.45, 23.03,
-      material(`poster-case-${index}`, 0x211c1b, { roughness: 0.42 }));
+      material(`poster-case-${index}`, 0x19231c, { roughness: 0.42 }));
     addBox(scene, 3.05, 4.35, 0.14, x, 4.45, 23.28, frameMaterial);
     addBox(scene, 2.78, 4.08, 0.1, x, 4.45, 23.39,
-      material(`poster-mat-${index}`, 0xead8b8, { roughness: 0.78 }));
+      material(`poster-mat-${index}`, 0xc9d9cd, { roughness: 0.78 }));
     const poster = addCanvasPlane(scene, 2.63, 3.95, x, 4.45, 23.46,
       makePosterTexture(photoPath, label));
     poster.material.side = THREE.FrontSide;
   }
 
   function addRopeBarrier(side, firstZ, lastZ, posts) {
-    const rope = material('velvet-rope', 0x671e2b, { roughness: 0.82 });
+    const rope = material('velvet-rope', 0x364f3d, { roughness: 0.82 });
     for (let index = 0; index < posts; index += 1) {
       const z = firstZ + index * (lastZ - firstZ) / (posts - 1);
       const x = side * 3.25;
       const post = new THREE.Mesh(
         new THREE.CylinderGeometry(0.1, 0.15, 1.05, 16),
-        material('stanchion-gold', 0xb18a54, { metalness: 0.68, roughness: 0.28 })
+        material('stanchion-gold', 0x6f9679, { metalness: 0.68, roughness: 0.28 })
       );
       post.position.set(x, 0.52, z);
       scene.add(post);
       const cap = new THREE.Mesh(
         new THREE.SphereGeometry(0.17, 16, 10),
-        material('stanchion-cap', 0xd1ad71, { metalness: 0.68, roughness: 0.26 })
+        material('stanchion-cap', 0x91b199, { metalness: 0.68, roughness: 0.26 })
       );
       cap.position.set(x, 1.13, z);
       scene.add(cap);
@@ -314,23 +314,23 @@
 
   function buildExterior() {
     const brickTexture = makeRepeatTexture((context, width, height) => {
-      context.fillStyle = '#30282a';
+      context.fillStyle = '#253329';
       context.fillRect(0, 0, width, height);
       for (let row = 0; row < 8; row += 1) {
         const offset = row % 2 ? -16 : 0;
         for (let column = -1; column < 4; column += 1) {
           const x = offset + column * 76;
           const y = row * 32;
-          context.fillStyle = row % 2 ? '#3d3333' : '#382f30';
+          context.fillStyle = row % 2 ? '#2f4134' : '#2b3c30';
           context.fillRect(x + 2, y + 2, 70, 27);
-          context.fillStyle = 'rgba(230, 207, 176, 0.08)';
+          context.fillStyle = 'rgba(185, 221, 195, 0.08)';
           context.fillRect(x + 5, y + 4, 62, 1);
         }
       }
     }, 3, 2);
     const facade = material('facade', 0xffffff, { map: brickTexture, roughness: 0.88, metalness: 0.04 });
-    const stone = material('exterior-stone', 0x3c3530, { roughness: 0.8 });
-    const trim = material('brass-trim', 0xb48d57, { metalness: 0.58, roughness: 0.3 });
+    const stone = material('exterior-stone', 0x393335, { roughness: 0.8 });
+    const trim = material('brass-trim', 0x72997c, { metalness: 0.58, roughness: 0.3 });
     addBox(scene, 6, 8.5, 0.8, -7, 4.3, 22.5, facade);
     addBox(scene, 6, 8.5, 0.8, 7, 4.3, 22.5, facade);
     addBox(scene, 8, 3.2, 0.8, 0, 7.05, 22.5, facade);
@@ -352,9 +352,9 @@
     addPoster(7, config.photos[4], 'FOREVER', 2);
 
     const pavementTexture = makeRepeatTexture((context, width, height) => {
-      context.fillStyle = '#30292a';
+      context.fillStyle = '#253429';
       context.fillRect(0, 0, width, height);
-      context.strokeStyle = 'rgba(220, 199, 168, 0.12)';
+      context.strokeStyle = 'rgba(177, 211, 186, 0.12)';
       context.lineWidth = 2;
       for (let x = 0; x <= width; x += 64) {
         context.beginPath();
@@ -373,15 +373,15 @@
       map: pavementTexture,
       roughness: 0.96
     }));
-    addBox(scene, 5.8, 0.08, 19.5, 0, -0.08, 34, material('red-carpet', 0x591e28, { roughness: 0.95 }));
+    addBox(scene, 5.8, 0.08, 19.5, 0, -0.08, 34, material('red-carpet', 0x314637, { roughness: 0.95 }));
     addBox(scene, 0.14, 0.08, 19.5, -2.88, -0.02, 34, trim);
     addBox(scene, 0.14, 0.08, 19.5, 2.88, -0.02, 34, trim);
     addRopeBarrier(-1, 17.5, 43, 8);
     addRopeBarrier(1, 17.5, 43, 8);
 
-    const lampMetal = material('exterior-lamp-metal', 0x312a2b, { metalness: 0.55, roughness: 0.48 });
-    const lampGlow = material('exterior-lamp-glow', 0xffd998, {
-      emissive: 0xffc15e,
+    const lampMetal = material('exterior-lamp-metal', 0x26352a, { metalness: 0.55, roughness: 0.48 });
+    const lampGlow = material('exterior-lamp-glow', 0xc0d7c6, {
+      emissive: 0x9dc0a6,
       emissiveIntensity: 0.9,
       roughness: 0.3
     });
@@ -393,11 +393,11 @@
       lamp.scale.y = 1.18;
       lamp.position.set(x, 6.05, 29);
       scene.add(lamp);
-      const glow = new THREE.PointLight(0xffc97d, 1.35, 18, 2);
+      const glow = new THREE.PointLight(0xb0ccb7, 1.35, 18, 2);
       glow.position.set(x, 5.7, 29);
       scene.add(glow);
     });
-    const marqueeLights = new THREE.PointLight(0xffc97d, 1.1, 16, 2);
+    const marqueeLights = new THREE.PointLight(0xb0ccb7, 1.1, 16, 2);
     marqueeLights.position.set(0, 8.1, 21.4);
     scene.add(marqueeLights);
 
@@ -414,7 +414,7 @@
     const stars = new THREE.Points(
       starsGeometry,
       new THREE.PointsMaterial({
-        color: 0xe7d8bd,
+        color: 0xcbd9cf,
         size: 0.12,
         transparent: true,
         opacity: 0.72,
@@ -426,41 +426,41 @@
   }
 
   function buildAuditorium() {
-    const wall = material('wall', 0x261d22, { roughness: 0.86 });
+    const wall = material('wall', 0x1c271f, { roughness: 0.86 });
     const carpetTexture = makeRepeatTexture((context, width, height) => {
-      context.fillStyle = '#35242a';
+      context.fillStyle = '#253429';
       context.fillRect(0, 0, width, height);
       for (let y = 0; y < height; y += 3) {
-        context.fillStyle = y % 6 ? 'rgba(255, 220, 180, 0.035)' : 'rgba(0, 0, 0, 0.09)';
+        context.fillStyle = y % 6 ? 'rgba(204, 231, 211, 0.035)' : 'rgba(0, 0, 0, 0.09)';
         context.fillRect(0, y, width, 1);
       }
       for (let x = 0; x < width; x += 16) {
-        context.fillStyle = 'rgba(210, 170, 140, 0.025)';
+        context.fillStyle = 'rgba(152, 198, 164, 0.025)';
         context.fillRect(x, 0, 1, height);
       }
     }, 7, 5);
     const velvetTexture = makeRepeatTexture((context, width, height) => {
       const gradient = context.createLinearGradient(0, 0, width, 0);
-      gradient.addColorStop(0, '#38121b');
-      gradient.addColorStop(0.23, '#64212d');
-      gradient.addColorStop(0.5, '#47151f');
-      gradient.addColorStop(0.76, '#702a36');
-      gradient.addColorStop(1, '#38121b');
+      gradient.addColorStop(0, '#1f2c22');
+      gradient.addColorStop(0.23, '#374e3d');
+      gradient.addColorStop(0.5, '#26362a');
+      gradient.addColorStop(0.76, '#415947');
+      gradient.addColorStop(1, '#1f2c22');
       context.fillStyle = gradient;
       context.fillRect(0, 0, width, height);
       for (let x = 0; x < width; x += 8) {
-        context.fillStyle = x % 16 ? 'rgba(255, 220, 200, 0.035)' : 'rgba(0, 0, 0, 0.08)';
+        context.fillStyle = x % 16 ? 'rgba(218, 237, 223, 0.035)' : 'rgba(0, 0, 0, 0.08)';
         context.fillRect(x, 0, 2, height);
       }
     }, 1, 1);
     const carpet = material('carpet', 0xffffff, { map: carpetTexture, roughness: 0.98 });
     const darkTrim = material('dark-trim', 0x161317, { roughness: 0.57 });
     const velvet = material('velvet', 0xffffff, { map: velvetTexture, roughness: 0.92 });
-    const velvetHighlight = material('velvet-highlight', 0xd4a5a9, { map: velvetTexture, roughness: 0.88 });
-    const gold = material('interior-gold', 0x987849, { metalness: 0.55, roughness: 0.38 });
-    const aisleCarpet = material('aisle-carpet', 0x5b202c, { map: carpetTexture, roughness: 0.96 });
-    const aisleLight = material('aisle-light', 0xe7bd70, {
-      emissive: 0xf6bc56,
+    const velvetHighlight = material('velvet-highlight', 0xb2c7b8, { map: velvetTexture, roughness: 0.88 });
+    const gold = material('interior-gold', 0x5f8368, { metalness: 0.55, roughness: 0.38 });
+    const aisleCarpet = material('aisle-carpet', 0x334839, { map: carpetTexture, roughness: 0.96 });
+    const aisleLight = material('aisle-light', 0x99bea3, {
+      emissive: 0x93ba9d,
       emissiveIntensity: 0.65
     });
 
@@ -469,7 +469,7 @@
     addBox(scene, 0.55, 9.7, 30, -10.7, 4.65, 1, wall);
     addBox(scene, 0.55, 9.7, 30, 10.7, 4.65, 1, wall);
 
-    const rearWall = material('rear-wall', 0x33262b, { roughness: 0.82 });
+    const rearWall = material('rear-wall', 0x253429, { roughness: 0.82 });
     addBox(scene, 7.8, 9.6, 0.55, -7.1, 4.65, 15.3, rearWall);
     addBox(scene, 7.8, 9.6, 0.55, 7.1, 4.65, 15.3, rearWall);
     addBox(scene, 6.4, 4.8, 0.55, 0, 7.25, 15.3, rearWall);
@@ -481,15 +481,15 @@
       const z = -10.5 + i * 3.1;
       [-1, 1].forEach((side) => {
         addBox(scene, 0.14, 2.25, 1.75, side * 10.36, 4.7, z, darkTrim);
-        addBox(scene, 0.2, 1.9, 1.48, side * 10.23, 4.7, z, material(`acoustic-${side}-${i}`, 0x49333b, { roughness: 0.9 }));
+        addBox(scene, 0.2, 1.9, 1.48, side * 10.23, 4.7, z, material(`acoustic-${side}-${i}`, 0x344839, { roughness: 0.9 }));
         if (i % 4 === 0) {
-          const lamp = new THREE.PointLight(0xffc97d, 0.62, 8, 2);
+          const lamp = new THREE.PointLight(0xb0ccb7, 0.62, 8, 2);
           lamp.position.set(side * 9.7, 4.6, z);
           scene.add(lamp);
           state.auditoriumLights.push(lamp);
         }
-        addBox(scene, 0.18, 0.72, 0.38, side * 9.96, 4.6, z, material(`wall-lamp-${side}-${i}`, 0xf0c782, {
-          emissive: 0xffc56a,
+        addBox(scene, 0.18, 0.72, 0.38, side * 9.96, 4.6, z, material(`wall-lamp-${side}-${i}`, 0xa9c9b2, {
+          emissive: 0xa4c5ad,
           emissiveIntensity: 0.72
         }));
       });
@@ -502,8 +502,8 @@
     }
 
     const archMaterials = [
-      material('ceiling-arch-gold', 0x72583d, { metalness: 0.48, roughness: 0.36 }),
-      material('ceiling-arch-wood', 0x3b2a2a, { roughness: 0.72 })
+      material('ceiling-arch-gold', 0x4a6651, { metalness: 0.48, roughness: 0.36 }),
+      material('ceiling-arch-wood', 0x2a3b2f, { roughness: 0.72 })
     ];
     for (let archIndex = 0; archIndex < 6; archIndex += 1) {
       const z = -10 + archIndex * 4.1;
@@ -524,7 +524,7 @@
 
     const curtainMaterials = [
       velvet,
-      material('curtain-shadow', 0x521b27, { map: velvetTexture, roughness: 0.91 }),
+      material('curtain-shadow', 0x2d4032, { map: velvetTexture, roughness: 0.91 }),
       velvetHighlight
     ];
     [-1, 1].forEach((side) => {
@@ -597,7 +597,7 @@
     const screenFrame = material('screen-frame', 0x101014, { roughness: 0.4, metalness: 0.28 });
     addBox(scene, 15.4, 8.8, 0.45, 0, 5.25, -12.9, screenFrame);
     addBox(scene, 14.8, 8.15, 0.12, 0, 5.25, -12.62,
-      material('screen-bezel', 0x40362e, { metalness: 0.48, roughness: 0.35 }));
+      material('screen-bezel', 0x2e4033, { metalness: 0.48, roughness: 0.35 }));
 
     const titleTexture = makeProjectionTexture('A SPECIAL COLLECTION OF', 'Beautiful Moments');
     const titleLayer = addCanvasPlane(scene, 14.15, 7.95, 0, 5.25, -12.5, titleTexture);
@@ -621,7 +621,7 @@
     const beam = new THREE.Mesh(
       new THREE.CylinderGeometry(4.5, 0.08, 18, 28, 1, true),
       new THREE.MeshBasicMaterial({
-        color: 0xffe6bc,
+        color: 0xd6e5da,
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -648,7 +648,7 @@
     const dustGeometry = new THREE.BufferGeometry();
     dustGeometry.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
     const dustMaterial = new THREE.PointsMaterial({
-      color: 0xffe6bc,
+      color: 0xd6e5da,
       size: 0.075,
       transparent: true,
       opacity: 0,
@@ -667,20 +667,20 @@
       material('projector-metal', 0x171719, { metalness: 0.48, roughness: 0.38 }));
     const lens = new THREE.Mesh(
       new THREE.CylinderGeometry(0.19, 0.24, 0.38, 16),
-      material('projector-lens', 0xc4a76c, { emissive: 0xffd991, emissiveIntensity: 0.4, metalness: 0.6 })
+      material('projector-lens', 0x88a890, { emissive: 0xbcd4c2, emissiveIntensity: 0.4, metalness: 0.6 })
     );
     lens.rotation.x = Math.PI / 2;
     lens.position.z = -0.75;
     projector.add(lens);
 
-    const ambient = new THREE.AmbientLight(0xffe8d0, 0.55);
+    const ambient = new THREE.AmbientLight(0xe3ece5, 0.55);
     scene.add(ambient);
     state.ambientLight = ambient;
-    const frontFill = new THREE.PointLight(0xffd8ad, 0.7, 24, 2);
+    const frontFill = new THREE.PointLight(0xcddfd2, 0.7, 24, 2);
     frontFill.position.set(0, 6.5, -7.5);
     scene.add(frontFill);
     state.auditoriumLights.push(frontFill);
-    const screenGlow = new THREE.PointLight(0xffe6c6, 0.12, 16, 2);
+    const screenGlow = new THREE.PointLight(0xdce9e0, 0.12, 16, 2);
     screenGlow.position.set(0, 5.4, -10.7);
     scene.add(screenGlow);
     state.screenGlowLight = screenGlow;
